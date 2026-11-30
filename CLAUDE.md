@@ -1,11 +1,14 @@
 # CLAUDE.md
 
-_Created: 06-05-2026 · Last updated: 30-10-2026 (H7474 verified-no-change truth refresh)_
+_Created: 06-05-2026 · Last updated: 30-11-2026 (H8661 truth refresh)_
 
-Recent state (09-10-2026): `tests/local_gate.sh` (#161, H5778) runs the
-one-command local gate mirroring `ci.yml` (php -l with mako-skip + v02
-parse-check) — run it before pushing. The generator paths and the
-`basicadjust.php`/`basicdisplay.php` fork-sync targets above were
+Recent state (re-verified 30-11-2026, H8661): `tests/local_gate.sh` (#161,
+H5778) is the one-command local gate mirroring the `ci.yml` php-lint +
+python-lint lanes — run it before pushing. Lanes: `php -l` with mako-skip,
+`ast.parse` over **every tracked `.py`** (H7958 widened it from `v02/*.py`),
+Mako compile, ruff (warn-only), the `webbackup` py3 smoke (H7958) and the
+`removedup` smoke (H7960). The generator paths and the
+`basicadjust.php`/`basicdisplay.php` fork-sync targets below were
 re-verified against the live tree on this date.
 
 Link-target table (10-11-2026, H7948): `basicadjust.php`'s
@@ -19,8 +22,8 @@ delimiter bug, so the roman rows link again; the complete allowed-change
 surface is `tests/golden_link_targets/intentional_divergences.tsv`) in
 addition to `tests/local_gate.sh`.
 
-**csl-websanlexicon** is the shared CDSL **web frontend**. A Python + Mako
-generator under [`v02/`](https://github.com/sanskrit-lexicon/csl-websanlexicon/tree/main/v02)
+**What this repo is:** csl-websanlexicon — the shared CDSL **web frontend**.
+A Python + Mako generator under [`v02/`](https://github.com/sanskrit-lexicon/csl-websanlexicon/tree/main/v02)
 renders each dictionary into a PHP + SQLite app. It is not a dictionary and
 not the XML builder — content lives in
 [csl-orig](https://github.com/sanskrit-lexicon/csl-orig); databases are built
@@ -55,6 +58,10 @@ either side is current, run
 [`/cologne-fork-sync-check`](https://github.com/gasyoun/claude-config/blob/main/commands/cologne-fork-sync-check.md)
 (`python Uprava/tools/cologne_fork_sync_check.py`).
 
+csl-apidev's `twin-drift.yml` guards six true twins — those three plus
+`webtc/link_targets.php`, `og_meta.php` and `web/utilities/transcoder.php`.
+`apidev_copy.sh` does **not** copy `transcoder.php` — sync that one by hand.
+
 **Sync rule (H7901):** [`v02/makotemplates/web/og_meta.php`](https://github.com/sanskrit-lexicon/csl-websanlexicon/blob/main/v02/makotemplates/web/og_meta.php)
 is the canonical Open Graph include whose `csl-apidev/og_meta.php` copy must stay
 **byte-identical** — edit THIS file, re-copy (or run `v02/apidev_copy.sh`), and let
@@ -62,6 +69,17 @@ csl-apidev's `twin-drift.yml` prove parity on both PRs. Never patch the apidev c
 alone. The scan-view repos (csl-westergaard, csl-whitroot, csl-kale) and csl-inflect
 vendor unguarded byte-identical copies beside the consuming page — same rule, no CI
 guard there, so the re-copy is on you.
+
+### CI guards
+
+`main` requires five green checks: `Semgrep CI gate (new findings)`,
+`PHP syntax lint (templates)`, `Python lint + Mako compile`, `YAML lint`,
+`Analyze (python)` (CodeQL). Every `uses:` in `.github/workflows/` is
+SHA-pinned (#181) — pin new actions the same way. Quote workflow
+step names that contain `: ` — unquoted, `ci.yml` was invalid YAML and every
+run died in 0 s with no jobs (#179). `webbackup/` build scripts are Python 3
+since H7958 (#174); `v02/imagework/removedup.py` writes atomically
+(`os.replace`) with an argv CLI since H7960 (#177).
 
 ### XSS
 
