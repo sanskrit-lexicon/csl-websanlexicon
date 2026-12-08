@@ -31,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (PWG `<ls>ṚV. PRĀT. XIII, N. 2</ls>` → `app2/?13`, the correct page);
   1 039 PWG + 91 PW + 11 PWKVN numeric-shaped citations unchanged. Fork-synced
   to the csl-apidev twin in the same PR cycle.
+- **`webbackup/` build scripts run on Python 3 (H7958):** the four
+  `webbackup/` `.py` files that failed `py_compile` under Python 3 are ported
+  and the G88 local gate widened so the class stays at zero (PR #174).
+- **Crash-safe `removedup.py` (H7960):** atomic write, explicit except, argv
+  CLI and a smoke lane, with no change to dedup behaviour (PR #177).
 ### Changed
 - **Link-target chain extracted to one data-driven table (H7948):**
   `basicadjust.php`'s `ls_callback_pwg_href` copy-pasted abbreviation→href
