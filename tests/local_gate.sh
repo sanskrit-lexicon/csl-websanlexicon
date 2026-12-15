@@ -109,6 +109,16 @@ echo "== lane 5: webbackup py3 smoke (H7958) =="
 echo "== lane 6: removedup smoke (H7960) =="
 "$PYBIN" tests/removedup_smoke.py || fail=1
 
+echo "== lane 7: eval smoke (generator + xss + fork-sync) =="
+"$PYBIN" tests/eval_smoke.py || fail=1
+
+echo "== lane 8: semgrep (advisory if not installed) =="
+if command -v semgrep >/dev/null 2>&1; then
+  semgrep --config auto --quiet . || { echo "SEMGREP FAIL"; fail=1; }
+else
+  echo "WARN: semgrep not installed — lane skipped"
+fi
+
 if [ $fail -eq 0 ]; then
   echo "LOCAL GATE OK"
 else
