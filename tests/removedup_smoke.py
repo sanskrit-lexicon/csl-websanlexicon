@@ -1,4 +1,3 @@
-# coding=utf-8
 """removedup_smoke.py - H7960 (10-11-2026)
 Behavior smoke for v02/imagework/removedup.py after the crash-safe rewrite.
 
@@ -227,12 +226,12 @@ def check_atomic_midwrite(mod, sb):
 
     def bad_lines():
         yield "1-3:pb001.pdf:Page 1"
-        raise IOError("simulated disk-full mid-write")
+        raise OSError("simulated disk-full mid-write")
 
     try:
         mod.atomic_write_lines(str(src), bad_lines())
         fail("mid-write failure did not propagate")
-    except IOError:
+    except OSError:
         pass
     if src.read_bytes() != before:
         fail("source rows LOST on mid-write failure")

@@ -1,15 +1,13 @@
-# coding=utf-8
 # the version (in webtc/dictcode.php) is value
 # of contextvariable dictwebversion.
 # It is suffixed with this 'microversion', which should be
 #  changed often.
-from __future__ import print_function
 microversion = '.004'
 alldictparms = {
  "gra": {
   "dictup":"GRA",
   "dictlo":"gra",
-  "dictname":u"Grassman Wörterbuch zum Rig Veda",
+  "dictname":"Grassman Wörterbuch zum Rig Veda",
   "dictwebversion":"00",
   "dictyear":"2020",  # for Cologne file system location
   "dictaccent":False,
@@ -21,7 +19,7 @@ alldictparms = {
  "bur": {
   "dictup":"BUR",
   "dictlo":"bur",
-  "dictname":u"Burnouf Dictionnaire Sanscrit-Français",
+  "dictname":"Burnouf Dictionnaire Sanscrit-Français",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -30,7 +28,7 @@ alldictparms = {
  "cae": {
   "dictup":"CAE",
   "dictlo":"cae",
-  "dictname":u"Cappeller Sanskrit-English Dictionary",
+  "dictname":"Cappeller Sanskrit-English Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":True,
@@ -39,7 +37,7 @@ alldictparms = {
  "stc": {
   "dictup":"STC",
   "dictlo":"stc",
-  "dictname":u"Stchoupak Dictionnaire Sanscrit-Français",
+  "dictname":"Stchoupak Dictionnaire Sanscrit-Français",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -48,7 +46,7 @@ alldictparms = {
  "pwg": {
   "dictup":"PWG",
   "dictlo":"pwg",
-  "dictname":u"Böhtlingk and Roth Grosses Petersburger Wörterbuch",
+  "dictname":"Böhtlingk and Roth Grosses Petersburger Wörterbuch",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":True,
@@ -57,7 +55,7 @@ alldictparms = {
  "mw": {
   "dictup":"MW",
   "dictlo":"mw",
-  "dictname":u"Monier-Williams Sanskrit-English Dictionary, 1899",
+  "dictname":"Monier-Williams Sanskrit-English Dictionary, 1899",
   "dictwebversion":"00",
   "dictyear":"2014",
   "dictaccent":True,
@@ -66,7 +64,7 @@ alldictparms = {
  "skd": {
   "dictup":"SKD",
   "dictlo":"skd",
-  "dictname":u"Sabda-kalpadruma",
+  "dictname":"Sabda-kalpadruma",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -75,7 +73,7 @@ alldictparms = {
  "ae": {
   "dictup":"AE",
   "dictlo":"ae",
-  "dictname":u"Apte Student's English-Sanskrit Dictionary",
+  "dictname":"Apte Student's English-Sanskrit Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -84,7 +82,7 @@ alldictparms = {
  "pw": {
   "dictup":"PW",
   "dictlo":"pw",
-  "dictname":u"Böhtlingk Sanskrit-Wörterbuch in kürzerer Fassung",
+  "dictname":"Böhtlingk Sanskrit-Wörterbuch in kürzerer Fassung",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":True,
@@ -93,7 +91,7 @@ alldictparms = {
  "ap90": {
   "dictup":"AP90",
   "dictlo":"ap90",
-  "dictname":u"Apte Practical Sanskrit-English Dictionary, 1890",
+  "dictname":"Apte Practical Sanskrit-English Dictionary, 1890",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -102,7 +100,7 @@ alldictparms = {
  "ap": {
   "dictup":"AP",
   "dictlo":"ap",
-  "dictname":u"Apte Practical Sanskrit-English Dictionary, revised edition, 1957",
+  "dictname":"Apte Practical Sanskrit-English Dictionary, revised edition, 1957",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -111,7 +109,7 @@ alldictparms = {
  "pd": {
   "dictup":"PD",
   "dictlo":"pd",
-  "dictname":u"An Encyclopedic Dictionary of Sanskrit on Historical Principles",
+  "dictname":"An Encyclopedic Dictionary of Sanskrit on Historical Principles",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":True,
@@ -120,7 +118,7 @@ alldictparms = {
  "bhs": {
   "dictup":"BHS",
   "dictlo":"bhs",
-  "dictname":u"Edgerton Buddhist Hybrid Sanskrit Dictionary",
+  "dictname":"Edgerton Buddhist Hybrid Sanskrit Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -129,7 +127,7 @@ alldictparms = {
  "wil": {
   "dictup":"WIL",
   "dictlo":"wil",
-  "dictname":u"Wilson Sanskrit-English Dictionary",
+  "dictname":"Wilson Sanskrit-English Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -138,7 +136,7 @@ alldictparms = {
  "yat": {
   "dictup":"YAT",
   "dictlo":"yat",
-  "dictname":u"Yates Sanskrit-English Dictionary",
+  "dictname":"Yates Sanskrit-English Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -147,7 +145,7 @@ alldictparms = {
  "shs": {
   "dictup":"SHS",
   "dictlo":"shs",
-  "dictname":u"Shabda-Sagara Sanskrit-English Dictionary",
+  "dictname":"Shabda-Sagara Sanskrit-English Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -156,7 +154,7 @@ alldictparms = {
  "gst": {
   "dictup":"GST",
   "dictlo":"gst",
-  "dictname":u"Goldstücker Sanskrit-English Dictionary",
+  "dictname":"Goldstücker Sanskrit-English Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -165,7 +163,7 @@ alldictparms = {
  "vcp": {
   "dictup":"VCP",
   "dictlo":"vcp",
-  "dictname":u"Vacaspatyam",
+  "dictname":"Vacaspatyam",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -174,7 +172,7 @@ alldictparms = {
  "ben": {
   "dictup":"BEN",
   "dictlo":"ben",
-  "dictname":u"Benfey Sanskrit-English Dictionary",
+  "dictname":"Benfey Sanskrit-English Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -183,7 +181,7 @@ alldictparms = {
  "bop": {
   "dictup":"BOP",
   "dictlo":"bop",
-  "dictname":u"Bopp Glossarium Sanscritum",
+  "dictname":"Bopp Glossarium Sanscritum",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -192,7 +190,7 @@ alldictparms = {
  "bor": {
   "dictup":"BOR",
   "dictlo":"bor",
-  "dictname":u"Borooah English-Sanskrit Dictionary",
+  "dictname":"Borooah English-Sanskrit Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -201,7 +199,7 @@ alldictparms = {
  "ccs": {
   "dictup":"CCS",
   "dictlo":"ccs",
-  "dictname":u"Cappeller Sanskrit Wörterbuch",
+  "dictname":"Cappeller Sanskrit Wörterbuch",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":True,
@@ -210,7 +208,7 @@ alldictparms = {
  "md": {
   "dictup":"MD",
   "dictlo":"md",
-  "dictname":u"Macdonell Sanskrit-English Dictionary",
+  "dictname":"Macdonell Sanskrit-English Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -219,7 +217,7 @@ alldictparms = {
  "mwe": {
   "dictup":"MWE",
   "dictlo":"mwe",
-  "dictname":u"Monier-Williams English-Sanskrit Dictionary",
+  "dictname":"Monier-Williams English-Sanskrit Dictionary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -228,7 +226,7 @@ alldictparms = {
  "mw72": {
   "dictup":"MW72",
   "dictlo":"mw72",
-  "dictname":u"Monier-Williams Sanskrit-English Dictionary, 1872",
+  "dictname":"Monier-Williams Sanskrit-English Dictionary, 1872",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -237,7 +235,7 @@ alldictparms = {
  "ieg": {
   "dictup":"IEG",
   "dictlo":"ieg",
-  "dictname":u"Indian Epigraphical Glossary",
+  "dictname":"Indian Epigraphical Glossary",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -246,7 +244,7 @@ alldictparms = {
  "inm": {
   "dictup":"INM",
   "dictlo":"inm",
-  "dictname":u"Index to the Names in the Mahabharata",
+  "dictname":"Index to the Names in the Mahabharata",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -255,7 +253,7 @@ alldictparms = {
  "krm": {
   "dictup":"KRM",
   "dictlo":"krm",
-  "dictname":u"Kṛdantarūpamālā",
+  "dictname":"Kṛdantarūpamālā",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -264,7 +262,7 @@ alldictparms = {
  "mci": {
   "dictup":"MCI",
   "dictlo":"mci",
-  "dictname":u"Mehendale Mahabharata Cultural Index",
+  "dictname":"Mehendale Mahabharata Cultural Index",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -273,7 +271,7 @@ alldictparms = {
  "pe": {
   "dictup":"PE",
   "dictlo":"pe",
-  "dictname":u"Puranic Encyclopedia",
+  "dictname":"Puranic Encyclopedia",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -282,7 +280,7 @@ alldictparms = {
  "pgn": {
   "dictup":"PGN",
   "dictlo":"pgn",
-  "dictname":u"Personal and Geographical Names in the Gupta Inscriptions",
+  "dictname":"Personal and Geographical Names in the Gupta Inscriptions",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -291,7 +289,7 @@ alldictparms = {
  "pui": {
   "dictup":"PUI",
   "dictlo":"pui",
-  "dictname":u"The Purana Index",
+  "dictname":"The Purana Index",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -300,7 +298,7 @@ alldictparms = {
  "sch": {
   "dictup":"SCH",
   "dictlo":"sch",
-  "dictname":u"Schmidt Nachträge zum Sanskrit-Wörterbuch",
+  "dictname":"Schmidt Nachträge zum Sanskrit-Wörterbuch",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -309,7 +307,7 @@ alldictparms = {
  "snp": {
   "dictup":"SNP",
   "dictlo":"snp",
-  "dictname":u"Meulenbeld Sanskrit Names of Plants",
+  "dictname":"Meulenbeld Sanskrit Names of Plants",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -318,7 +316,7 @@ alldictparms = {
  "vei": {
   "dictup":"VEI",
   "dictlo":"vei",
-  "dictname":u"The Vedic Index of Names and Subjects",
+  "dictname":"The Vedic Index of Names and Subjects",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,
@@ -327,7 +325,7 @@ alldictparms = {
  "acc": {
   "dictup":"ACC",
   "dictlo":"acc",
-  "dictname":u"Aufrecht Catalogus Catalogorum",
+  "dictname":"Aufrecht Catalogus Catalogorum",
   "dictwebversion":"00",
   "dictyear":"2020",
   "dictaccent":False,

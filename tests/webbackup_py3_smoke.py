@@ -1,4 +1,3 @@
-# coding=utf-8
 """webbackup_py3_smoke.py - H7958 (10-11-2026)
 Behavior smoke for the frozen webbackup/ build scripts after their
 Python 2 -> 3 port.

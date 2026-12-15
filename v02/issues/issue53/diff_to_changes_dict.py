@@ -1,4 +1,3 @@
-# coding=utf-8
 """ diff_to_changes_dict.py
    Generate change transactions from an 'old' and 'new' file
    The two files should have same number of lines
@@ -12,14 +11,15 @@
   python updateByLine.py old.txt changes.txt new1.txt
   then new1.txt is same as new.txt.
 """
-import sys, re
+import sys
+
 
 def read_lines(filein):
  with open(filein,encoding='utf-8',mode='r') as f:
   lines = [x.rstrip('\r\n') for x in f]
  return lines
 
-class Change(object):
+class Change:
  def __init__(self,iline,line1,line2,metaline1):
   self.iline = iline
   self.line1 = line1
@@ -40,8 +40,7 @@ def write_changes(fileout,changes):
   for x in change.changeout:
    outarr.append(x)
  with open(fileout,"w",encoding="utf-8") as f:
-  for out in outarr:
-   f.write(out+'\n')
+  f.writelines(out+'\n' for out in outarr)
  print(len(changes),"changes written to",fileout)
  
 if __name__=="__main__":
@@ -65,6 +64,5 @@ if __name__=="__main__":
   if line1 == line2:
    continue
   changes.append(Change(iline,line1,line2,metaline1))
- #
  write_changes(fileout,changes)
  

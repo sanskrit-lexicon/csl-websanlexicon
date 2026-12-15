@@ -1,8 +1,12 @@
 """ removedup.py
 """
-import sys,re,codecs,os,tempfile
+import os
+import re
+import sys
+import tempfile
+
 imagetypes = ['pdf','png','jpg']
-class Image(object):
+class Image:
  def __init__(self,line,dictlo):
   line = line.rstrip('\r\n')
   parts = line.split(':')
@@ -43,7 +47,7 @@ def get_imagetype(recs):
   print('multiple image types:',types)
   return ','.join(types)
 
-class Dict(object):
+class Dict:
  def __init__(self,recs,dictlo):
   self.dictlo = dictlo
   self.recs = recs
@@ -146,7 +150,6 @@ def listdups():
    pass
   else:
    print(dictlo,len(recs),'#dups=',len(dups),len(newrecs))
- return
 
 USAGE = "usage: removedup.py list | removedup.py remove <dictlo>"
 

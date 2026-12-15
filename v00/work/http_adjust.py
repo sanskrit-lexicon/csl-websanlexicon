@@ -46,8 +46,7 @@ if __name__ == "__main__":
    outarr.append('old: %s' % old)
    outarr.append('new: %s' % new)
    outarr.append('----------------------------------------')
-  for out in outarr:
-   flog.write(out + '\n')
+  flog.writelines(out + '\n' for out in outarr)
  flog.close()
 
  

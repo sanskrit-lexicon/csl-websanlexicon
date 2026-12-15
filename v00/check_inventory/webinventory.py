@@ -3,8 +3,10 @@
   Compare with the csl-websanlexicon inventory.
   python webinventory.py webinventory.txt
 """
-import sys,re
 import os
+import re
+import sys
+
 # dictyear has all dictionary codes, with the 'year'.
 # This 'year' is required to locate the files
 # This is a Python dictionary data structure, quite like a PHP associative array
@@ -21,7 +23,7 @@ standard_fonts = 'CharterIndoCapital.otf, Old Standard Indologique-Italic.otf, O
 # revised 08-26-2019 to contain just the 4 fonts that are currently used in
 # displays.
 standard_fonts = 'CharterIndoCapital.otf, oldstandard.otf, oldstandarditalic.otf, siddhanta.ttf'
-class wslRec(object):
+class wslRec:
  # csl-websanlexicon inventory.txt
  dirs = {}
  def __init__(self,line):

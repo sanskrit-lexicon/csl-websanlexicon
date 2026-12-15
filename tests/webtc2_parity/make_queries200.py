@@ -8,7 +8,6 @@ tree's query_dump.txt (no RNG: fixed strides over the dump lines / words).
 Usage:
   python3 make_queries200.py <dictdir>/web/webtc2 <output-queries200.json>
 """
-from __future__ import print_function
 
 import json
 import os

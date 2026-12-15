@@ -1,12 +1,11 @@
-# coding=utf-8
 """ install.py
  Jul 4, 2018
 
 """
-import sys
-import os.path, time
+import os.path
 import shutil
-from dictparms import alldictparms
+import sys
+import time
 
 
 def movedatafiles(statusFlag, dictcode):
@@ -93,7 +92,7 @@ if __name__ == "__main__":
  try:
   os.rename(webnew, webpath)
   webpathok = True
- except Exception as e:
+ except Exception:
   print("ERROR in rename %s as %s" % (webnew, webpath))
   webpathok = False
  movedatafiles(webpathok, dictcode)

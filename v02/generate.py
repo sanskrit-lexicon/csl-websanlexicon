@@ -1,4 +1,3 @@
-# coding=utf-8
 """ generate.py
  07-18-2018
  09-21-2019 copied from csl-websanlexicon/v00.  
@@ -7,15 +6,19 @@
  Also, inventory records now have 3 fields
 
 """
-from __future__ import print_function
-import sys,re
-import os.path,time
+import os.path
+
+# Use string.Template for
+import string
+import sys
+import time
 from shutil import copyfile
-from dictparms import alldictparms,microversion
+
+from dictparms import alldictparms, microversion
+
 # use mako templates
 from mako.template import Template
-# Use string.Template for
-import string  
+
 
 def current_mmddyyyy():
  gmtime = time.gmtime()  # current UTC time a 'time.struct_time' object
