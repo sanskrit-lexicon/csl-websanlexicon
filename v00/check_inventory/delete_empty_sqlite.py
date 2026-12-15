@@ -3,8 +3,9 @@
   Identify and then delete these.
   python delete_empty_sqlite.py > delete_empty_sqlite.txt
 """
-import sys,re
 import os
+import re
+
 # dictyear has all dictionary codes, with the 'year'.
 # This 'year' is required to locate the files
 # This is a Python dictionary data structure, quite like a PHP associative array
@@ -19,7 +20,7 @@ dictyear={"ACC":"2014" , "AE":"2014" , "AP":"2014" , "AP90":"2014",
        "VCP":"2013" , "VEI":"2014" , "WIL":"2014" , "YAT":"2014"}
 standard_fonts = 'CharterIndoCapital.otf, Old Standard Indologique-Italic.otf, Old Standard Indologique-Italic.ttf, Old Standard Indologique-Regular.otf, oldstandard.otf, oldstandarditalic.otf, praja.ttf, sanskrit2003.ttf, siddhanta.ttf'
 
-class wslRec(object):
+class wslRec:
  # csl-websanlexicon inventory.txt
  dirs = {}
  def __init__(self,line):

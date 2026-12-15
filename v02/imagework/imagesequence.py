@@ -1,8 +1,9 @@
 """ imagesequence.py
 """
-import sys,re
+import re
+
 imagetypes = ['pdf','png','jpg']
-class Image(object):
+class Image:
  def __init__(self,line,dictlo):
   line = line.rstrip('\r\n')
   parts = line.split(':')
@@ -38,7 +39,7 @@ def get_imagetype(recs):
   print('multiple image types:',types)
   return ','.join(types)
 
-class Dict(object):
+class Dict:
  def __init__(self,recs,dictlo):
   self.dictlo = dictlo
   self.recs = recs
@@ -51,7 +52,6 @@ def refs_p_sequence(dictlo,refs,n1,n2,ninc,missing):
   refcalc = (n1 + (j*ninc))
   if refcalc in missing:
    ix = ix + 1
-   pass
   elif refcalc != ref:
    print(dictlo,"problem at line %s: %s != %s" %(i+1,ref,refcalc))
    exit(1)
@@ -104,7 +104,7 @@ def refs_p_vcp(dictlo,refs):
  n2 = 5441
  ninc = 1
  n = len(refs)
- missing = []  # 
+ missing = []
  refs_p_sequence(dictlo,refs,n1,n2,ninc,missing)
  print(dictlo.ljust(4),"COMPLX page pattern",n,n1,n2,ninc)
 

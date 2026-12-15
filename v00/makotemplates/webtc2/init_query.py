@@ -1,4 +1,3 @@
-# coding=utf-8
 """ init_query.py 
  Reads/Writes utf-8
  Jul 6, 2018:  A conversion to Python of init_query.php.
@@ -8,8 +7,9 @@
 // modified to included embedded sanskrit, which is converted to slp
   
 """
-from __future__ import print_function
-import sys, re
+import re
+import sys
+
 
 def make(filein,fileout):
  fp = open(filein,"r",encoding="utf-8")

@@ -1,14 +1,17 @@
-# coding=utf-8
 """ generate.py
  07-18-2018
   
 """
+import os.path
 import sys
-import os.path,time
+import time
 from shutil import copyfile
-from dictparms import alldictparms,microversion
+
+from dictparms import alldictparms, microversion
+
 # use mako templates
 from mako.template import Template
+
 
 def current_mmddyyyy():
  gmtime = time.gmtime()  # current UTC time a 'time.struct_time' object

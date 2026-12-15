@@ -1,11 +1,12 @@
-# coding=utf-8
 """ init_query.py for PW.  
 June 28, 2014
 Python program written since I don't know how to handle umlauts in php.
 Creates query_dump.txt from xml file 
 
 """
-import re,sys
+import re
+import sys
+
 sanwords = [] # global
 def query_construct(filein,fileout):
  f = open(filein,encoding='utf-8',mode='r')
@@ -55,22 +56,22 @@ def query_construct(filein,fileout):
  print(nfound1,"records created in",fileout)
 
 def query_line(x):
- umlauts = [u"Ä",u"Ö",u"Ü",u"ß",u"ä",u"é",u"ê",u"ë",u"ö",u"ü"]
+ umlauts = ["Ä","Ö","Ü","ß","ä","é","ê","ë","ö","ü"]
  nonumlauts = ["A","O","U","s","a","e","e","e","o","u"]
  for i in range(len(umlauts)):
   x = re.sub(umlauts[i],nonumlauts[i],x)
 
  # (a1) remove remaining extended ascii
- x = re.sub("&#x....;","",x) # 
+ x = re.sub("&#x....;","",x)
  # (c) Remove markup
  x = re.sub(r'<s>.*?</s>','',x) # remove embedded SLP sanskrit
  x = re.sub(r'<.*?>',' ',x)
  x = re.sub(r'{#.*?#}','',x) # A few sanskrit letters coded as HK
  
  # (d) Remove punctuation
- x = re.sub(u"ƒPage(.*?)ƒ",'',x)
+ x = re.sub("ƒPage(.*?)ƒ",'',x)
  x = re.sub(r'[~_;.,$ ?()\[\]]+',' ',x)
- x = re.sub(u'[†¨®]','',x)
+ x = re.sub('[†¨®]','',x)
  x = re.sub(r'[*\|=]','',x)
  x = re.sub(r'--',' ',x)
  # (e) downcase

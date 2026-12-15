@@ -1,8 +1,9 @@
 """ imagecat.py
 """
-import sys,re
+import re
+
 imagetypes = ['pdf','png','jpg']
-class Image(object):
+class Image:
  def __init__(self,line,dictlo):
   line = line.rstrip('\r\n')
   parts = line.split(':')
@@ -39,7 +40,7 @@ def get_imagetype(recs):
   print('multiple image types:',types)
   return ','.join(types)
 
-class Dict(object):
+class Dict:
  def __init__(self,recs,dictlo):
   self.dictlo = dictlo
   self.recs = recs

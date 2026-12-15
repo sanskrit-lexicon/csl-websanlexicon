@@ -1,12 +1,11 @@
-# coding=utf-8
 """ backup.py
  Mar 30, 2018
   
 """
-from __future__ import print_function
+import os.path
 import sys
-import os.path,time
 from shutil import copyfile
+
 
 def makedirs(webdirname):
  if not os.path.exists(webdirname):

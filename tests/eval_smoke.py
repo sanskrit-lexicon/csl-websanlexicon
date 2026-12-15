@@ -31,6 +31,7 @@ def check_generator():
                 cwd=V02,
                 capture_output=True,
                 text=True,
+                check=False,
             )
             if res.returncode != 0:
                 print(f"GENERATOR FAIL ({dictcode}): {res.stderr or res.stdout}")
@@ -47,6 +48,7 @@ def check_generator():
                     ["php", "-l", os.path.join(outdir, "web/index.php")],
                     capture_output=True,
                     text=True,
+                    check=False,
                 )
                 if php_res.returncode != 0:
                     print(f"GENERATOR PHP-L FAIL ({dictcode}/web/index.php): {php_res.stdout} {php_res.stderr}")
@@ -105,9 +107,8 @@ def check_fork_sync():
     for local_rel, apidev_rel in twins:
         local_p = os.path.join(REPO, local_rel)
         api_p = os.path.join(apidev, apidev_rel)
-        if os.path.isfile(local_p) and os.path.isfile(api_p):
-            if _sha256(local_p) != _sha256(api_p):
-                drifted.append(f"{local_rel} != csl-apidev/{apidev_rel}")
+        if os.path.isfile(local_p) and os.path.isfile(api_p) and _sha256(local_p) != _sha256(api_p):
+            drifted.append(f"{local_rel} != csl-apidev/{apidev_rel}")
 
     if drifted:
         print("WARN: fork-sync drift detected:", "; ".join(drifted))
@@ -125,7 +126,7 @@ def check_xss_runtime():
         "if (strpos($h, '<script>') !== false || strpos($j, '<script>') !== false) { exit(1); } "
         "echo 'xss runtime escaping OK';"
     )
-    res = subprocess.run(["php", "-r", php_code], capture_output=True, text=True)
+    res = subprocess.run(["php", "-r", php_code], capture_output=True, text=True, check=False)
     if res.returncode != 0:
         print(f"XSS RUNTIME FAIL: {res.stderr or res.stdout}")
         return False
