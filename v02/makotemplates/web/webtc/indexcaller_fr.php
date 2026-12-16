@@ -9,10 +9,10 @@ error_reporting( error_reporting() & ~E_NOTICE );
    <title>${dicttitle} Simple</title>
     <link rel="stylesheet" href="main.css" type="text/css">
    <link rel="stylesheet" href="font.css" type="text/css">
-  <script type="text/javascript" src="../js/jquery.min.js"></script>
-  <script type="text/javascript" src="../js/js.cookie.min.js"></script>
+  <script type="text/javascript" src="../js/jquery.min.js" defer></script>
+  <script type="text/javascript" src="../js/js.cookie.min.js" defer></script>
 
-  <script type="text/javascript" src="main_webtc.js"> </script>
+  <script type="text/javascript" src="main_webtc.js" defer> </script>
 <style>
 #title {
 font-family: verdana,arial,helvetica,sansserif;
