@@ -124,10 +124,18 @@ mw:web/utilities/transcoder/slp1_deva2.xml:C
 ; copy used font files
 *:web/fonts/siddhanta1.ttf:C
 *:web/fonts/CharterIndoCapital.otf:C
-*:web/fonts/oldstandard.otf:C
-*:web/fonts/oldstandarditalic.otf:C
-; 05-17-2021 replace oldstandarditalic.otf for mw displays of iast italic
-*:web/fonts/CharisSIL-I.woff:C
+; 16-12-2026 page-speed: WOFF2 conversions replace the raw OTF/WOFF copies
+; (glyph-parity-verified by v02/convert_fonts_web.py; the Charis conversion
+; renames the internal family per the OFL Reserved-Font-Name rule, licence
+; texts bundled beside the fonts). oldstandarditalic.otf is referenced
+; nowhere (only a commented-out font.css line) and stops shipping.
+*:web/fonts/oldstandard.woff2:C
+*:web/fonts/CDSLSerifItalic.woff2:C
+*:web/fonts/OFL-OldStandard.txt:C
+*:web/fonts/OFL-Charis.txt:C
+*:web/fonts/oldstandard.otf:D
+*:web/fonts/oldstandarditalic.otf:D
+*:web/fonts/CharisSIL-I.woff:D
 stc:web/webtc/indexcaller_fr.php:T
 stc:web/index_fr.php:CD
 stc:web/webtc/download_fr.html:T

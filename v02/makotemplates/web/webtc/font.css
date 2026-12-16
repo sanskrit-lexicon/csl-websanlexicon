@@ -17,13 +17,16 @@
  font-family: '';
 }
 @font-face { /* for normal text in pwg */
- src: url(../../web/fonts/oldstandard.otf);
+ src: url(../../web/fonts/oldstandard.woff2); /* WOFF2 of the OFL (no RFN) OTF; 16-12-2026 */
  font-family: oldstandard;
  font-display: swap;
 }
 @font-face { 
  /*src: url(../../web/fonts/oldstandarditalic.otf); */
- src: url(../../web/fonts/CharisSIL-I.woff);
+  /* WOFF2 of CharisSIL-I.woff; internal family renamed "CDSL Serif Italic"
+    (OFL RFN "Charis"/"SIL" forbids the old name in a converted font,
+    Uprava FINDINGS 85); licence bundled beside it. 16-12-2026 */
+ src: url(../../web/fonts/CDSLSerifItalic.woff2);
  font-style:italic;  
  font-family: oldstandard_i;
  font-display: swap;
