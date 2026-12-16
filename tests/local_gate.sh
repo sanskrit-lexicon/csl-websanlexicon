@@ -86,6 +86,10 @@ import glob, sys
 from mako.template import Template
 bad = 0; ok = 0
 for f in glob.glob('v02/makotemplates/**/*.php', recursive=True):
+    # Mirror the ci.yml mako lane: precompiled transcoder caches (#188) are
+    # generated PHP arrays with non-UTF-8 payloads, not Mako templates.
+    if '/transcoder/cache/' in f.replace('\\', '/'):
+        continue
     try:
         Template(filename=f, input_encoding='utf-8'); ok += 1
     except Exception as e:
