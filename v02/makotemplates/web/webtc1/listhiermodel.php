@@ -89,25 +89,13 @@ class ListHierModel{
  }
  public function list1b($key) {
   // first  partial match
-  $recarr = $this->dal->get3($key); // records LIKE key%
-  $matches=array();
-  $nmatches=0;
   $keylen = strlen($key);
-  $more=true;
-  foreach($recarr as $rec) {
-   if ($more) {
-    list($key1,$lnum1,$data1) = $rec;
-    // May 23, 2013.  Do not consider the listhierskip records
-    if ($this->listhierskip_data($data1)) { continue;}
-    $keylen1 = strlen($key1);
-    if (($keylen1 >= $keylen) && (substr($key1,0,$keylen) == $key)) {
-     $matches[$nmatches]=$rec;
-     $nmatches++;
-     $more=false;
-    }
-   }
-  }
-  return $matches;
+  // May 23, 2013.  Do not consider the listhierskip records.
+  // The substr test rejects rows matched only through a '%' or '_' in $key.
+  return $this->dal->get3($key, function($rec) use ($key,$keylen) {
+   list($key1,$lnum1,$data1) = $rec;
+   return (!$this->listhierskip_data($data1)) && (substr($key1,0,$keylen) == $key);
+  });
  }
  
  public function list_prev($key0,$lnum0,$nprev) {
