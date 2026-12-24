@@ -122,6 +122,9 @@ php tests/get3_prefix_smoke.php || fail=1
 echo "== lane 10: ap90 parenthesis line-break smoke =="
 php tests/ap90_paren_break_smoke.php || fail=1
 
+echo "== lane 11: wil italic lex smoke =="
+php tests/wil_italic_lex_smoke.php || fail=1
+
 echo "== lane 8: semgrep (advisory if not installed) =="
 if command -v semgrep >/dev/null 2>&1; then
   semgrep --config auto --quiet . || { echo "SEMGREP FAIL"; fail=1; }

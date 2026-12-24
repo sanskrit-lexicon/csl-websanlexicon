@@ -90,6 +90,8 @@ jobs:
         run: php tests/get3_prefix_smoke.php
       - name: ap90 parenthesis line-break smoke
         run: php tests/ap90_paren_break_smoke.php
+      - name: wil italic lex smoke
+        run: php tests/wil_italic_lex_smoke.php
       - name: Mako compile-check templates
         run: |
           python - <<'PY'
