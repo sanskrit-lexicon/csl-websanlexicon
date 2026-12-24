@@ -88,6 +88,8 @@ jobs:
         run: python tests/eval_smoke.py
       - name: get3 prefix lookup smoke
         run: php tests/get3_prefix_smoke.php
+      - name: ap90 parenthesis line-break smoke
+        run: php tests/ap90_paren_break_smoke.php
       - name: Mako compile-check templates
         run: |
           python - <<'PY'
