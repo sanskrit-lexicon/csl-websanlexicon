@@ -1,5 +1,12 @@
 <?php require_once(__DIR__ . '/../security_headers.php'); ?>
 <!DOCTYPE html>
+<%!
+ # H8930 (E037 lazy-surfaces): keyboard.js (116 KB, ~8-16.6 ms V8 compile per
+ # page view) is no longer loaded unconditionally on first paint. Set this
+ # switch to False to restore today's unconditional defer tag verbatim
+ # (eager fallback; zero behaviour change on that path).
+ WEBTC1_LAZY_KEYBOARD = True
+%>
 <html>
  <head>
  <meta charset="UTF-8" />
@@ -15,7 +22,48 @@
   <script type="text/javascript" src="transcoderjs/transcoderJson.js" defer> </script>
 
   <script type="text/javascript" src="transcoderfield_VKI.js" defer> </script>
+%if WEBTC1_LAZY_KEYBOARD:
+  <!-- H8930: keyboard.js is lazy. The inline bootstrap below loads it on the
+       first focus/keydown of #key1 (or first Preferences click) and finishes
+       the VKI on-screen-keyboard init exactly like the eager path did. -->
+  <script type="text/javascript">
+   window.webtc1LazyKeyboard = true;
+   window.webtc1KeyboardReady = false;
+   window.webtc1LoadKeyboard = function(wantPrefs) {
+    if (window.webtc1LoadStarted) { return; }
+    window.webtc1LoadStarted = true;
+    var pendingPrefs = !!wantPrefs;
+    var s = document.createElement('script');
+    s.src = 'keyboard.js';
+    s.onload = function() {
+     // Finish what the eager path did at document-ready (main.js): install
+     // VKI.transcoderInit (lazy path: main.js could not assign it while VKI
+     // was absent), then run the init if main.js ready already created the
+     // TranscoderField. If this onload ran first, main.js's lazy branch
+     // finishes the init once ready creates theTranscoderField.
+     if (typeof window.webtc1InstallVKITranscoderInit === 'function') {
+      window.webtc1InstallVKITranscoderInit();
+     }
+     if (typeof VKI !== 'undefined' && typeof VKI.transcoderInit === 'function' &&
+         typeof theTranscoderField !== 'undefined') {
+      VKI.transcoderInit();
+      if (pendingPrefs && typeof showPreferences === 'function') { showPreferences(); }
+     }
+     window.webtc1KeyboardReady = true;
+    };
+    document.head.appendChild(s);
+   };
+   document.addEventListener('DOMContentLoaded', function() {
+    var f = document.getElementById('key1');
+    if (f) {
+     f.addEventListener('focus', window.webtc1LoadKeyboard);
+     f.addEventListener('keydown', window.webtc1LoadKeyboard);
+    }
+   });
+  </script>
+%else:
   <script type="text/javascript" src="keyboard.js" defer></script>
+%endif
   <script type="text/javascript" src="main.js" defer> </script>
 
  </head>
@@ -39,6 +87,27 @@
 <textarea id='key1' name='TEXTAREA'  rows='1' cols='20' onkeydown='keyboard_HandleChar(event);'></textarea>
 &nbsp;
 <script type="text/javascript">
+ // H8930: readCookie is needed by webtc1/main.js (keyboard_parms) on every
+ // Enter/search. It used to come only from keyboard.js; with the lazy
+ // keyboard load it must exist from first paint. Same implementation as
+ // keyboard.js's readCookie, so the eager path is unchanged (the later
+ // keyboard.js definition is byte-identical).
+ function readCookie(name)
+ {
+ var nameEQ = name + "=";
+ var ca = document.cookie.split(';');
+ for(var i=0;i < ca.length;i++)
+ {
+ var c = ca[i];
+ while (c.charAt(0)==' ')
+ {
+ c = c.substring(1,c.length);
+ }
+ if (c.indexOf(nameEQ) == 0)
+ return c.substring(nameEQ.length,c.length);
+ }
+ return null;
+ }
  function keyboard_HandleChar(event) {
  //console.log('keyboard_handleChar:',event.keyCode);
  if (event.keyCode != 13) return;
