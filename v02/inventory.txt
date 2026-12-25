@@ -36,6 +36,23 @@ mw:web/utilities/transcoder/slp1_deva2.xml:C
 *:web/utilities/transcoder/slp1_romanpms.xml:C
 *:web/utilities/transcoder/slp1_wx.xml:C
 *:web/utilities/transcoder/wx_slp1.xml:C
+; precompiled transcoder tables (#188). Keep AFTER the .xml rows: a cache
+; older than its .xml is ignored.
+*:web/utilities/transcoder/cache/as_roman.php:C
+*:web/utilities/transcoder/cache/deva_slp1.php:C
+*:web/utilities/transcoder/cache/hk_slp1.php:C
+*:web/utilities/transcoder/cache/itrans_slp1.php:C
+*:web/utilities/transcoder/cache/roman_slp1.php:C
+*:web/utilities/transcoder/cache/slp1_as.php:C
+*:web/utilities/transcoder/cache/slp1_deva.php:C
+pwg pw pwkvn:web/utilities/transcoder/cache/slp1_deva1.php:C
+mw:web/utilities/transcoder/cache/slp1_deva2.php:C
+*:web/utilities/transcoder/cache/slp1_hk.php:C
+*:web/utilities/transcoder/cache/slp1_itrans.php:C
+*:web/utilities/transcoder/cache/slp1_roman.php:C
+*:web/utilities/transcoder/cache/slp1_romanpms.php:C
+*:web/utilities/transcoder/cache/slp1_wx.php:C
+*:web/utilities/transcoder/cache/wx_slp1.php:C
 *:web/webtc/basicadjust.php:C
 *:web/webtc/dal.php:C
 *:web/webtc/dbgprint.php:C
@@ -57,6 +74,8 @@ mw:web/utilities/transcoder/slp1_deva2.xml:C
 *:web/webtc/main_webtc.js:C
 *:web/webtc/parm.php:C
 *:web/webtc/serveimg.css:C
+; required by basicadjust.php (H7948)
+*:web/webtc/link_targets.php:C
 *:web/webtc/servepdf.php:C
 *:web/webtc/servepdfClass.php:C
 *:web/webtc/translithelp.html:C
