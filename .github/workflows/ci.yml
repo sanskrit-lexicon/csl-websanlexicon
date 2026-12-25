@@ -92,6 +92,8 @@ jobs:
         run: php tests/ap90_paren_break_smoke.php
       - name: wil italic lex smoke
         run: php tests/wil_italic_lex_smoke.php
+      - name: generated tree smoke (inventory + citation lookup)
+        run: python tests/generated_tree_smoke.py
       - name: CI invariants (workflow SHA-pin enforcement)
         run: python tests/test_ci_invariants.py
       - name: Mako compile-check templates

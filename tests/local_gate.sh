@@ -128,6 +128,9 @@ php tests/wil_italic_lex_smoke.php || fail=1
 echo "== lane 12: CI invariants (workflow SHA-pin enforcement) =="
 "$PYBIN" tests/test_ci_invariants.py || fail=1
 
+echo "== lane 13: generated tree smoke (inventory + citation lookup) =="
+"$PYBIN" tests/generated_tree_smoke.py || fail=1
+
 echo "== lane 8: semgrep (advisory if not installed) =="
 if command -v semgrep >/dev/null 2>&1; then
   semgrep --config auto --quiet . || { echo "SEMGREP FAIL"; fail=1; }
