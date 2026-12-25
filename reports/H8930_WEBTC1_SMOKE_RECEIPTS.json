@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "eager_fallback",
+    "url": "http://127.0.0.1:8900/webtc1/index.php",
+    "checks": {
+      "A1_keyboard_js_eager_at_first_paint": {
+        "ok": true,
+        "detail": "requests=['index.php', 'main.css', 'main.css', 'font.css', 'keyboard.css', 'jquery.min.js', 'transcoder3.js', 'transcoderJson.js', 'transcoderfield_VKI.js', 'keyboard.js', 'main.js', 'cologne_univ_seal.gif', 'orphus.customized.js', 'keyboard.png']"
+      },
+      "A3_keyboard_HandleChar_fired": {
+        "ok": true,
+        "detail": "counter=5"
+      },
+      "A4_search_returns_results": {
+        "ok": true,
+        "detail": "key1='\u0926\u0947\u0935' disp_len=683"
+      },
+      "A5_vki_initialized": {
+        "ok": true,
+        "detail": "key1 class=keyboardInput"
+      },
+      "A6_preferences_opens": {
+        "ok": true,
+        "detail": "openLog=[{'url': 'preferences.htm', 'returnedWindow': True}]"
+      }
+    }
+  },
+  {
+    "mode": "lazy",
+    "url": "http://127.0.0.1:8899/webtc1/index.php",
+    "checks": {
+      "A1_no_keyboard_js_at_first_paint": {
+        "ok": true,
+        "detail": "requests=['index.php', 'main.css', 'main.css', 'font.css', 'keyboard.css', 'jquery.min.js', 'transcoder3.js', 'transcoderJson.js', 'transcoderfield_VKI.js', 'main.js', 'cologne_univ_seal.gif', 'orphus.customized.js']"
+      },
+      "A2_focus_triggers_lazy_load": {
+        "ok": true,
+        "detail": "keyboard.js fetched on first focus"
+      },
+      "A3_keyboard_HandleChar_fired": {
+        "ok": true,
+        "detail": "counter=5"
+      },
+      "A4_search_returns_results": {
+        "ok": true,
+        "detail": "key1='\u0926\u0947\u0935' disp_len=683"
+      },
+      "A5_vki_initialized": {
+        "ok": true,
+        "detail": "key1 class=keyboardInput"
+      },
+      "A6_preferences_opens": {
+        "ok": true,
+        "detail": "openLog=[{'url': 'preferences.htm', 'returnedWindow': True}]"
+      }
+    }
+  }
+]

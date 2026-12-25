@@ -19,22 +19,50 @@ jQuery(document).ready(function(){
    if (e.stopPropagation) e.stopPropagation(); else e.cancelBubble = true;
    if (e.preventDefault) e.preventDefault(); else e.returnValue = false;
   });
+ } else if (window.webtc1LazyKeyboard) {
+  // H8930 lazy path: keyboard.js is not loaded at document-ready. The
+  // template bootstrap finishes VKI init on keyboard.js onload; if that
+  // onload already completed, finish the init here.
+  if (window.webtc1KeyboardReady && typeof VKI !== 'undefined') {
+   if (typeof window.webtc1InstallVKITranscoderInit === 'function') {
+    window.webtc1InstallVKITranscoderInit();
+   }
+   VKI.transcoderInit();
+  }
  } else {
   VKI.transcoderInit();
  }
  jQuery('#disp').html("");
 });
-VKI.transcoderInit = function() {
- VKI.transcoderField = theTranscoderField; // add new attribute to VKI.
- jQuery('#key1').attr('class','keyboardInput'); // needs to precede VKI.load!
- VKI.load();
- transcoderChange(); // install the in/out preferences initialized by VKI.load
- jQuery('#disp').html("");
- //jQuery('#key1').keydown(keyboard_HandleChar);
- jQuery('#preferenceBtn').click(preferenceBtnFcn);
-};
+// H8930 (E037): VKI.transcoderInit used to be assigned at top level, which
+// threw (killing the rest of this script) when the lazy keyboard path had
+// not loaded keyboard.js yet. The assignment now installs whenever VKI is
+// available: eagerly at parse time (unchanged behaviour), or from the
+// template bootstrap right after keyboard.js onload.
+function webtc1InstallVKITranscoderInit() {
+ if (typeof VKI === 'undefined') {
+  return false; // lazy path: bootstrap installs on keyboard.js onload
+ }
+ VKI.transcoderInit = function() {
+  VKI.transcoderField = theTranscoderField; // add new attribute to VKI.
+  jQuery('#key1').attr('class','keyboardInput'); // needs to precede VKI.load!
+  VKI.load();
+  transcoderChange(); // install the in/out preferences initialized by VKI.load
+  jQuery('#disp').html("");
+  //jQuery('#key1').keydown(keyboard_HandleChar);
+  jQuery('#preferenceBtn').click(preferenceBtnFcn);
+ };
+ return true;
+}
+webtc1InstallVKITranscoderInit();
 
 function preferenceBtnFcn(event) {
+    if (typeof showPreferences !== 'function') {
+        // H8930 lazy path: keyboard.js not loaded yet. Start the load; the
+        // bootstrap opens the preferences dialog as soon as it is ready.
+        if (window.webtc1LoadKeyboard) { window.webtc1LoadKeyboard(true); }
+        return;
+    }
     showPreferences(); // from keyboard.js
 }
 function transcoderChange() {
