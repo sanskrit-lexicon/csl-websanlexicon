@@ -252,7 +252,14 @@ class BasicAdjust {
 			"mw", "mw72", "pe", "pui", "pwg","pw","pwkvn",
 			"stc", "vei", "lan","ap","lrv");
   if (in_array($this->getParms->dict, $dicts_with_h)) {
-   $line = preg_replace("|<key2>(.*?)<hom>.*?</hom>(.*?<body>)|","<key2>$1$2",$line);
+   if ($this->getParms->dict == "pwg") {
+    // H9388: pwg hom-less headers (kim, vart) sent the lazy .*? through the
+    // whole body, hit the PCRE backtrack limit, and preg_replace returned
+    // null; tempered dots ((?:(?!<body>).)*) keep the match inside the head.
+    $line = preg_replace("|<key2>((?:(?!<body>).)*?)<hom>(?:(?!<body>).)*?</hom>((?:(?!<body>).)*?<body>)|","<key2>$1$2",$line);
+   } else {
+    $line = preg_replace("|<key2>(.*?)<hom>.*?</hom>(.*?<body>)|","<key2>$1$2",$line);
+   }
   }
   //
   if (in_array($this->getParms->dict, array("mw","md"))) {
