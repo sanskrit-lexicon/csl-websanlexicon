@@ -73,7 +73,8 @@
 </div>
 <script type="text/javascript" src="../js/orphus.customized.js" defer></script>
 <script type="text/javascript">
-  $(window).on("load",function() {
+  // Not $(window): jQuery is deferred, so $ does not exist yet when this runs.
+  window.addEventListener("load",function() {
   var correctionsUrl = 'https://www.sanskrit-lexicon.uni-koeln.de/scans/csl-corrections/app/correction_form_response.php';
   <?php 
    require_once("../webtc/parm.php");
