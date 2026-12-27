@@ -101,6 +101,7 @@ function getNext() {
          let filter = json['filter'];
          let html = getNext_html(keydata,filter);
          jQuery("#disp").html(html);
+	 showResults(keydata.length);
 	let hword;
 	if (word != ''){
  	 hword = word;
@@ -116,6 +117,15 @@ function getNext() {
     
     jQuery("#disp").html("<p>working...</p>");
     jQuery("#data").html("");
+}
+// Phones (one-column layout, see the 700px rule in index.php): close the
+// on-screen keyboard and bring the results into view below the search form.
+function showResults(nresults) {
+ if (!window.matchMedia('(max-width: 700px)').matches) {return;}
+ document.activeElement.blur();
+ if (nresults > 0) {
+  document.getElementById("disp").scrollIntoView();
+ }
 }
 // H1523: escape headwords/match snippets for Advanced Search result HTML
 function cslEscHtml(s) {

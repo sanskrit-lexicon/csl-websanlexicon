@@ -3,6 +3,7 @@
 <html>
  <head>
  <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${dicttitle} Advanced</title>
    <link rel="stylesheet" type="text/css" href="../webtc/main.css" media="screen" />
    <link rel="stylesheet" type="text/css" href="main.css" media="screen" />
@@ -26,6 +27,35 @@
 #title {
 font-family: verdana,arial,helvetica,sansserif;
 font-size: 14pt;
+}
+/* Phones: one column. Search form, a short result list, the highlight buttons,
+   then the entries, which fill the rest of the screen. #data must stay
+   positioned: getWord4() in main.js scrolls it by offsetTop.
+   Keep 700px in step with showResults() in main.js. */
+@media (max-width: 700px) {
+ body {display: flex; flex-direction: column; box-sizing: border-box;
+  margin: 0; padding: 5px; height: 100vh; height: 100dvh;}
+ #querydiv, #disp, #button-container {flex: none;}
+ #dictid {width: auto; margin: 0; padding: 5px;}
+ #unilogo {width: 40px; height: 40px; vertical-align: middle;}
+ #querytable, #querytable tbody, #querytable tr {display: block; width: auto;
+  margin: 0; text-align: left;}
+ #querytable td {display: block; padding: 3px 5px;}
+ #querytable tr:nth-last-child(2) td {display: inline; padding: 0 0 0 5px;}
+ #querytable tr:last-child td {display: inline-block;}
+ #querytable input, #querytable select {font-size: 16px; max-width: 100%;
+  box-sizing: border-box; margin: 2px 0;}
+ #querytable #sword {width: 100%;}
+ #querytable #word {width: calc(100% - 120px);}
+ #scase, #input_input, #input_output {display: none;}
+ #disp, #data {position: relative; left: 0; width: auto;}
+ #disp {height: auto; min-height: 2em; max-height: 20vh; margin-top: 6px;
+  line-height: 180%;}
+ #button-container {position: static; width: auto; margin: 4px 0;
+  text-align: right; background: none;}
+ #button-container button {min-width: 44px; height: 32px;}
+ #data {flex: 1 0 55vh; height: auto;}
+ #data table.display {width: auto;}
 }
 </style>
 </head>
