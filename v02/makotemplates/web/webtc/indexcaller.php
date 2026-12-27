@@ -6,6 +6,7 @@ error_reporting( error_reporting() & ~E_NOTICE & ~E_WARNING);
 <html>
  <head>
  <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>${dicttitle} Basic</title>
    <link rel="stylesheet" href="main.css" type="text/css">
    <link rel="stylesheet" href="font.css" type="text/css">
@@ -16,6 +17,12 @@ error_reporting( error_reporting() & ~E_NOTICE & ~E_WARNING);
 #title {
 font-family: verdana,arial,helvetica,sansserif;
 font-size: 14pt;
+}
+/* Phones: stack the search controls so none run off the right edge. */
+@media (max-width: 600px) {
+ #controls, #controls > tbody, #controls > tbody > tr,
+ #controls > tbody > tr > td {display: block;}
+ #controls input, #controls select {max-width: 100%; box-sizing: border-box;}
 }
 </style>
  </head>
@@ -35,7 +42,7 @@ font-size: 14pt;
      </tr>
     </table>
 <?php init_inputs(); ?>
-  <table width="100%" cellpadding="5">
+  <table id="controls" width="100%" cellpadding="5">
    <tr>
    <td>citation:&nbsp;
 <?php

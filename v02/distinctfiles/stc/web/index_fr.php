@@ -7,6 +7,7 @@
  <head>
    <!-- charset=iso-8859-1 -->
     <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
    <title>Stchoupak Dictionnaire Sanscrit-Français</title>
     <link rel="stylesheet" href="webtc/main.css" type="text/css">
 <style>
