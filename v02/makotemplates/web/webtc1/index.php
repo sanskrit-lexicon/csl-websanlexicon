@@ -3,12 +3,43 @@
 <html>
  <head>
  <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${dicttitle} List</title>
   <?php require_once(__DIR__ . '/../og_meta.php'); echo og_meta_page('${dictlo}'); ?>
   <link rel="stylesheet" type="text/css" href="../webtc/main.css" />
   <link rel="stylesheet" type="text/css" href="main.css" />
    <link rel="stylesheet" href="../webtc/font.css" type="text/css">
   <link rel="stylesheet" type="text/css" href="keyboard.css"/>
+  <style type="text/css">
+  /* Phones: one column. Controls, a short word list, then the entry, which
+     fills the rest of the screen. The desktop layout places all four by fixed
+     offsets, so wrapped controls would slide under the panels.
+     Keep 700px in step with showListWord() in main.js. */
+  @media (max-width: 700px) {
+   body {display: flex; flex-direction: column; box-sizing: border-box;
+    margin: 0; padding: 5px; height: 100vh; height: 100dvh;}
+   #dictid, #preferences, #displist, #disp {position: static; width: auto;}
+   #dictid, #preferences, #displist {flex: none;}
+   #preferences {margin: 8px 0; line-height: 2;}
+   #key1 {font-size: 16px; max-width: 100%; box-sizing: border-box;}
+   #displist {position: relative; top: 0; left: 0; order: 1; height: 25vh;
+    margin-bottom: 6px; line-height: 180%;}
+   #disp {order: 2; flex: 1 0 240px; height: auto;}
+   #disp table.display {width: auto;}
+   #alphabet {z-index: 10;}
+  }
+  /* The two on-screen keyboards are up to 475px wide: shrink them to fit. */
+  @media (max-width: 500px) {
+   #keyboardInputMaster, #alphabet {left: 5px !important;
+    transform-origin: 0 0; transform: scale(.64);}
+  }
+  @media (min-width: 360px) and (max-width: 500px) {
+   #keyboardInputMaster, #alphabet {transform: scale(.73);}
+  }
+  @media (min-width: 412px) and (max-width: 500px) {
+   #keyboardInputMaster, #alphabet {transform: scale(.84);}
+  }
+  </style>
 
   <script type="text/javascript" src="../js/jquery.min.js" defer></script>
   <script type="text/javascript" src="transcoderjs/transcoder3.js" defer> </script>

@@ -239,12 +239,23 @@ function updateDisplist() {
     var ansEl = document.getElementById("displist");
 //    alert('data ready for display...' + response);
     ansEl.innerHTML = response;
+    showListWord();
 //    return;
    }else if (requests[0].status == 0) { // needed for Firefox Nov 24, 2013
   } else {
     alert("Error! Request status is " + requests[1].status);
   }
  }
+}
+function showListWord() {
+ // On phones the list panel is short, and the current word (teal, see
+ // listhierview.php) is in the middle of the list: scroll the panel to it.
+ // Keep 700px in step with the media query in index.php.
+ if (!window.matchMedia || !window.matchMedia('(max-width: 700px)').matches) {return;}
+ var panel = document.getElementById("displist");
+ var word = panel.querySelector('span[style*="teal"]');
+ if (!word) {return;}
+ panel.scrollTop = word.offsetTop - (panel.clientHeight - word.offsetHeight)/2;
 }
 function winls(url,anchor) {
 // Called by a link made by basicdisplay.php
@@ -315,6 +326,7 @@ function getWordlist_link(url,$link) {
 	type:"GET",
         success: function(data,textStatus,jqXHR) {
             jQuery("#displist").html(data);
+            showListWord();
 
             
             adjust_main_links($link); // 
