@@ -24,6 +24,11 @@ DOCROOT = SMOKE / "docroot"
 PORT = 8899
 WEB = REPO / "v02" / "makotemplates" / "web"
 
+# The three Template(...) calls below carry `# nosemgrep` for Semgrep's
+# mako-templates-detected rule: this is a local smoke harness that renders the
+# repository's own committed v02 templates into a temp docroot — no user
+# input, nothing served. Not site code.
+
 ROWS = [
     # (key, lnum, minimal H1 record in the make_input.php TSV shape)
     ("agna", "1", "<H1><key1>agna</key1><L>1</L><h1>agní</h1><pc>1</pc><body>AGNI: the fire god, acc. agnim</body></H1>"),
@@ -48,7 +53,7 @@ def build_docroot(lazy: bool) -> Path:
     parms = dict(alldictparms["pd"])
 
     def render_into(relpath: str, src_file: Path) -> None:
-        tpl = Template(filename=str(src_file), input_encoding="utf-8")
+        tpl = Template(filename=str(src_file), input_encoding="utf-8")  # nosemgrep: python.lang.security.audit.mako-templates-detected.mako-templates-detected
         (root / relpath).write_text(tpl.render_unicode(**parms), encoding="utf-8")
 
     # every mako-templated backend page under webtc/ + webtc1/ gets rendered,
@@ -67,9 +72,9 @@ def build_docroot(lazy: bool) -> Path:
         tmp = SMOKE / f"index_eager.mako.php"
         SMOKE.mkdir(parents=True, exist_ok=True)
         tmp.write_text(src.replace("WEBTC1_LAZY_KEYBOARD = True", "WEBTC1_LAZY_KEYBOARD = False"), encoding="utf-8")
-        tpl = Template(filename=str(tmp), input_encoding="utf-8")
+        tpl = Template(filename=str(tmp), input_encoding="utf-8")  # nosemgrep: python.lang.security.audit.mako-templates-detected.mako-templates-detected
     else:
-        tpl = Template(filename=str(WEB / "webtc1" / "index.php"), input_encoding="utf-8")
+        tpl = Template(filename=str(WEB / "webtc1" / "index.php"), input_encoding="utf-8")  # nosemgrep: python.lang.security.audit.mako-templates-detected.mako-templates-detected
     out = tpl.render_unicode(**parms)
     (root / "webtc1" / "index.php").write_text(out, encoding="utf-8")
     # fixture DB
