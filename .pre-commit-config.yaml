@@ -1,17 +1,45 @@
+# Git hooks. Once per clone: pip install pre-commit && pre-commit install
+# commit: quick checks on staged files. push: the full tests/local_gate.sh
+# (several minutes on Windows).
+minimum_pre_commit_version: "3.2.0"
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
       - id: check-yaml
-      - id: end-of-file-fixer
-      - id: trailing-whitespace
-        args: [--markdown-linebreak-ext=md]
       - id: check-merge-conflict
-      - id: mixed-line-ending
-        args: [--fix=lf]
+      # The two fixers rewrite whole files, so they are limited to file types
+      # we author. PHP/JS/XML stay untouched (several are byte-identical twins
+      # of csl-apidev files), and so do v00/ and test fixtures/goldens.
+      - id: end-of-file-fixer
+        stages: [pre-commit]
+        types_or: [python, shell, yaml, markdown]
+        exclude: &frozen ^(v00/|tests/(fixtures|golden_[^/]*)/)
+      - id: trailing-whitespace
+        stages: [pre-commit]
+        args: [--markdown-linebreak-ext=md]
+        types_or: [python, shell, yaml, markdown]
+        exclude: *frozen
+      # No mixed-line-ending hook: .gitattributes (text=auto) already stores LF,
+      # and --fix=lf rewrites every CRLF file of a core.autocrlf checkout.
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.4.10
     hooks:
       - id: ruff
-        args: [--select=E9,F63,F7,F8]
+        # Keep the quotes: unquoted, YAML splits this into four arguments.
+        args: ["--select=E9,F63,F7,F82"]
+        exclude: ^v00/
+
+  - repo: local
+    hooks:
+      - id: local-gate
+        name: local gate (tests/local_gate.sh)
+        entry: sh tests/local_gate.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
