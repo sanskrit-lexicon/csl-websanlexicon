@@ -125,6 +125,9 @@ php tests/ap90_paren_break_smoke.php || fail=1
 echo "== lane 11: wil italic lex smoke =="
 php tests/wil_italic_lex_smoke.php || fail=1
 
+echo "== lane 15: mw chg del paren smoke =="
+php tests/mw_chg_del_paren_smoke.php || fail=1
+
 echo "== lane 14: hom head limit smoke =="
 php tests/hom_head_limit_smoke.php || fail=1
 
