@@ -92,6 +92,8 @@ jobs:
         run: php tests/ap90_paren_break_smoke.php
       - name: wil italic lex smoke
         run: php tests/wil_italic_lex_smoke.php
+      - name: mw chg del paren smoke
+        run: php tests/mw_chg_del_paren_smoke.php
       - name: hom head limit smoke
         run: php tests/hom_head_limit_smoke.php
       - name: generated tree smoke (inventory + citation lookup)
