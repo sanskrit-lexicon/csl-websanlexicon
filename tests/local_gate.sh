@@ -38,20 +38,51 @@ if ! python3 -c 'import sys' >/dev/null 2>&1; then
 fi
 
 echo "== lane 1: php -l on verbatim PHP templates (mako-skipped) =="
-linted=0; skipped=0
-TMP_LIST=$(mktemp)
-find v02/makotemplates -name '*.php' > "$TMP_LIST"
-while IFS= read -r f; do
-  if grep -qE '<%|\$\{|^[[:space:]]*%[[:space:]]' "$f"; then
-    skipped=$((skipped+1)); continue
-  fi
-  if ! php -l "$f" >/dev/null 2>&1; then
-    echo "PHP SYNTAX FAIL: $f"; php -l "$f" 2>&1 | head -2; fail=1
-  fi
-  linted=$((linted+1))
-done < "$TMP_LIST"
-rm -f "$TMP_LIST"
-echo "php -l: linted=$linted skipped(mako)=$skipped"
+"$PYBIN" - <<'PY'
+import concurrent.futures, glob, re, subprocess, sys
+
+mako_re = re.compile(r'<%|\$\{|^\s*%\s', re.M)
+to_lint = []
+skipped = 0
+for f in sorted(glob.glob('v02/makotemplates/**/*.php', recursive=True)):
+    with open(f, encoding='utf-8', errors='replace') as fh:
+        if mako_re.search(fh.read()):
+            skipped += 1
+            continue
+    to_lint.append(f)
+
+# PHP 8.3+ supports linting multiple files in one invocation (avoids ~44 slow
+# process spawns on Windows). Fall back to parallel per-file calls on < 8.3.
+ver = subprocess.run(
+    ['php', '-r', 'echo PHP_VERSION_ID;'],
+    capture_output=True, text=True, check=False,
+)
+php_id = int(ver.stdout.strip()) if ver.returncode == 0 and ver.stdout.strip().isdigit() else 0
+bad = 0
+if to_lint and php_id >= 80300:
+    res = subprocess.run(['php', '-l', *to_lint], capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        bad = 1
+        for line in (res.stdout + '\n' + res.stderr).splitlines():
+            if line and not line.startswith('No syntax errors detected in '):
+                print(f'PHP SYNTAX FAIL: {line}')
+elif to_lint:
+    def lint_one(path):
+        r = subprocess.run(['php', '-l', path], capture_output=True, text=True, check=False)
+        if r.returncode != 0:
+            msg = ' '.join((r.stdout + ' ' + r.stderr).splitlines()[:2])
+            return path, msg
+        return None
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for err in pool.map(lint_one, to_lint):
+            if err:
+                print(f'PHP SYNTAX FAIL: {err[0]}: {err[1]}')
+                bad = 1
+
+print(f'php -l: linted={len(to_lint)} skipped(mako)={skipped}')
+sys.exit(bad)
+PY
+[ $? -eq 0 ] || fail=1
 
 echo "== lane 2: parse-check every tracked .py (H7958: was v02/*.py only) =="
 "$PYBIN" - <<'PY'
@@ -102,7 +133,11 @@ fi
 
 echo "== lane 4: ruff (warn-only, mirrors CI) =="
 if command -v ruff >/dev/null 2>&1; then
-  ruff check . || echo "WARN: ruff reported findings (advisory, as in CI)"
+  if [ "${LOCAL_GATE_VERBOSE:-0}" = "1" ]; then
+    ruff check . || echo "WARN: ruff reported findings (advisory, as in CI)"
+  else
+    ruff check --statistics . || echo "WARN: ruff reported findings (advisory, as in CI; set LOCAL_GATE_VERBOSE=1 for details)"
+  fi
 else
   echo "WARN: ruff not installed — lane skipped (advisory lane)"
 fi

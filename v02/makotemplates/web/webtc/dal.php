@@ -293,6 +293,7 @@ class Dal {
   dbgprint($dbg,"get3a: keydoc not available\n");
   
   $db = $this->file_db;
+  if (!$db) {return array();}
   $pragma="PRAGMA case_sensitive_like=true;";
   $db->query($pragma);
   $max = (int)$max; // LIMIT cannot be a bound parameter; force integer
@@ -302,6 +303,7 @@ class Dal {
  public function prev_get3a($key,$max) {
   // returns an array of records, which start like $key
   // Setting a pragma must for case_sensitive
+  if (!$this->file_db) {return array();}
   $pragma="PRAGMA case_sensitive_like=true;";
   $this->file_db->query($pragma);
   $max = (int)$max; // LIMIT cannot be a bound parameter; force integer
@@ -318,6 +320,7 @@ class Dal {
  The underscore _ wildcard matches any single character.
  Setting a pragma for case_sensitive
 */
+  if (!$this->file_db) {return array();}
   $pragma="PRAGMA case_sensitive_like=true;";
   $this->file_db->query($pragma);
   $max = (int)$max; // LIMIT cannot be a bound parameter; force integer
@@ -352,6 +355,7 @@ public function get4a($lnum0,$max) {
 public function get1_keydoc_keys($key) {
  // 01-28-2020.  using keydoc.sqlite database and xxx.sqlite
  $dbg=False;
+  if ($this->keydoc_db == null) {return array();}
   $pragma="PRAGMA case_sensitive_like=true;";
   $this->keydoc_db->query($pragma);
   $sql = " select data from {$this->keydoc_tabname} where {$this->keydoc_tabid}=:key;";
@@ -481,7 +485,6 @@ if ($dbg) {
  while(True) {
   $lnum0 = $item0[1];
   $hcode0 = $this->dal_mw1_hcode($item0[2]); // data = <Hx>{rest} ==> Hx
-  $this->get4b($lnum0,1);
   $temprecs = $this->get4b($lnum0,1);
   if(count($temprecs) != 1) { // only at last record in database
    break;
@@ -522,8 +525,8 @@ for($i=$nrecs-1;$i>0;$i--) {
  while(True) {
   $lnum0 = $item0[1];
   $hcode0 = $this->dal_mw1_hcode($item0[2]); // data = <Hx>{rest} ==> Hx
-  dbgprint($dbg,"Chk 2: $lnum0, $hcode0, $item00\n");
   $item00 = $item0[0];
+  dbgprint($dbg,"Chk 2: $lnum0, $hcode0, $item00\n");
   $temprecs = $this->get4a($lnum0,1);
   if(count($temprecs) != 1) { // only at last record in database
    break;

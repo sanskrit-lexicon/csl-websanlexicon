@@ -1,0 +1,228 @@
+{
+  "tool": "tools/document_check.py",
+  "skill": "/document",
+  "legacy_name": "/artifact-propagate",
+  "generated": "2026-12-31 22:39:15",
+  "artifacts": [
+    {
+      "artifact": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\reports\\GIT_HOOKS_REPAIR_2026-12-28.md",
+      "repo": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon",
+      "kind": "doc",
+      "surfaces": [
+        {
+          "id": "readme",
+          "phase": 1,
+          "label": "README.md",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\README.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "claude_md",
+          "phase": 1,
+          "label": "CLAUDE.md",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\CLAUDE.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "cold_start",
+          "phase": 1,
+          "label": "Cold-start doc (GEMINI.md / equivalent)",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\AGENTS.md exist, no mention of artifact"
+        },
+        {
+          "id": "sibling_domain_docs",
+          "phase": 1,
+          "label": "Sibling domain docs (manual/roadmap/method docs)",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "requires human-readable reason (--reason sibling_domain_docs=\"...\") or a real edit -- which doc governs the same workstream is a content judgment, not mechanical"
+        },
+        {
+          "id": "metadoc",
+          "phase": 1,
+          "label": "Metadoc (<name>.meta.md)",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\reports\\GIT_HOOKS_REPAIR_2026-12-28.meta.md (file does not exist)"
+        },
+        {
+          "id": "changelog",
+          "phase": 1,
+          "label": "CHANGELOG.md -> release (/cut-release)",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\CHANGELOG.md, C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\changelog.md exist, no mention of artifact"
+        },
+        {
+          "id": "ai_state",
+          "phase": 1,
+          "label": ".ai_state.md",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\csl-websanlexicon\\.ai_state.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "issues",
+          "phase": 1,
+          "label": "Issues (per-person task issues)",
+          "scope": "repo",
+          "status": "missing",
+          "evidence": "requires human-readable reason (--reason issues=\"...\") or a real edit -- posting to an issue needs standing or per-action authorization"
+        },
+        {
+          "id": "gtd",
+          "phase": 2,
+          "label": "Uprava/GTD_NEXT_ACTIONS.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\GTD_NEXT_ACTIONS.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "handoffs_registry",
+          "phase": 2,
+          "label": "Uprava/handoffs/README.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\handoffs\\README.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "features_index",
+          "phase": 2,
+          "label": "SanskritLexicography/FEATURES_INDEX.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\SanskritLexicography\\FEATURES_INDEX.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "reuse_index",
+          "phase": 2,
+          "label": "Uprava/REUSE_INDEX.md (reusable assets)",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\REUSE_INDEX.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "kosha_manifest",
+          "phase": 2,
+          "label": "kosha/data/manifest/datasets.json",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not a derived dataset"
+        },
+        {
+          "id": "data_layers_census",
+          "phase": 2,
+          "label": "Uprava/DATA_LAYERS_CENSUS.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "not large/local-only data (risk) and no open statistics cell to close"
+        },
+        {
+          "id": "project_interlinks",
+          "phase": 2,
+          "label": "Uprava/PROJECT_INTERLINKS.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\PROJECT_INTERLINKS.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "skills_index",
+          "phase": 2,
+          "label": "root SKILLS_INDEX.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not itself a skill/command"
+        },
+        {
+          "id": "articles",
+          "phase": 2,
+          "label": "Uprava/ARTICLES.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "artifact is not a paper (delegate to /articles-update when it is)"
+        },
+        {
+          "id": "danger_facts",
+          "phase": 2,
+          "label": "Uprava/DANGER_FACTS.md + context_facts.yaml",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\DANGER_FACTS.md, C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\context_facts.yaml exist, no mention found -- destructive-risk fact? supply --reason danger_facts=... if not applicable"
+        },
+        {
+          "id": "questions_log",
+          "phase": 2,
+          "label": "Uprava/QUESTIONS_LOG.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\QUESTIONS_LOG.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "megabook",
+          "phase": 2,
+          "label": "Uprava/MEGABOOK.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "requires human-readable reason (--reason megabook=\"...\") or a real edit -- thesis refinement only -- never operational status; MEGABOOK edits stay LLM per H2797"
+        },
+        {
+          "id": "skills_manual_ru",
+          "phase": 2,
+          "label": "Uprava/SKILLS_MANUAL_RU.md",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "no skill/tool contract changed"
+        },
+        {
+          "id": "hooks_index",
+          "phase": 2,
+          "label": "claude-config HOOKS_INDEX.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\claude-config\\HOOKS_INDEX.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "repo_status_rollup",
+          "phase": 2,
+          "label": "Uprava/REPO_STATUS_ROLLUP.md",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\REPO_STATUS_ROLLUP.md (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "hub_manifest",
+          "phase": 2,
+          "label": "Uprava/tools/hub_manifest.json",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "C:\\Users\\COMPUTER\\Documents\\GitHub\\Uprava\\tools\\hub_manifest.json (file exists, no mention of artifact found)"
+        },
+        {
+          "id": "auto_derived_views",
+          "phase": 2,
+          "label": "Auto-derived views (NEXT_UP/BOTTLENECKS/kanban/dashboards/HUB_STALENESS_REPORT)",
+          "scope": "org",
+          "status": "n/a",
+          "evidence": "auto -- never hand-edit; verify their SOURCES carry the change instead"
+        },
+        {
+          "id": "epistemic_registries",
+          "phase": 2,
+          "label": "FINDINGS x2 + 7 epistemic registries (ASSUMPTIONS/CONTRADICTIONS/GAPS/DEAD_ENDS/RECIPES/STALENESS/GLOSSARY, Uprava + SanskritLexicography)",
+          "scope": "org",
+          "status": "missing",
+          "evidence": "requires human-readable reason (--reason epistemic_registries=\"...\") or a real edit -- applies only if the artifact rests on a premise / exposes a disagreement / opens-closes a known-unknown / abandons an approach / is a reproducible recipe / will decay / coins a term"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "host": "DESKTOP-8N57E9U",
+    "git_head": "5cd5e967d0194efa2f3271c41a4dee479c299742",
+    "git_branch": "fix/pitfalls-and-gate-speed"
+  }
+}

@@ -1,13 +1,15 @@
 # CLAUDE.md
 
-_Created: 06-05-2026 · Last updated: 30-11-2026 (H8661 truth refresh)_
+_Created: 06-05-2026 · Last updated: 31-12-2026_
 
 Recent state (re-verified 30-11-2026, H8661): `tests/local_gate.sh` (#161,
 H5778) is the one-command local gate mirroring the `ci.yml` php-lint +
-python-lint lanes — run it before pushing. Lanes: `php -l` with mako-skip,
+python-lint lanes — run it before pushing. Lanes: `php -l` with mako-skip
+(batched single invocation on PHP 8.3+, parallel fallback on older PHP),
 `ast.parse` over **every tracked `.py`** (H7958 widened it from `v02/*.py`),
-Mako compile, ruff (warn-only), the `webbackup` py3 smoke (H7958) and the
-`removedup` smoke (H7960). The generator paths and the
+Mako compile, ruff (warn-only; `--statistics` by default, set
+`LOCAL_GATE_VERBOSE=1` for full output), the `webbackup` py3 smoke (H7958)
+and the `removedup` smoke (H7960). The generator paths and the
 `basicadjust.php`/`basicdisplay.php` fork-sync targets below were
 re-verified against the live tree on this date.
 

@@ -20,7 +20,6 @@ class QueryModel{
   $this->word = $queryParms->word;
   $this->sopt_case = false;
   $n = 0;
-  $xmldata;
   $xmlnew="";
   $wordin="";
   if (!($this->openfile())) {return;}
@@ -345,7 +344,7 @@ class QueryModel{
      list($key,$sanskrit) = preg_split('|:|',$keypart);
      $key = trim($key);  // the headword
      // extract matchword from hyphen-stripped line (same text used for match)
-     $liney_match = str_replace('-', '', $linex);
+     $liney_match = $liney;
      if (!preg_match("/$regexp/",$liney_match,$matches)){
       $matchword=""; // should not happen
      }else {
@@ -401,7 +400,7 @@ class QueryModel{
      list($key,$sanskrit) = preg_split('|:|',$keypart);
      $key = trim($key);  // the headword
      // extract matchword from hyphen-stripped line (same text used for match)
-     $liney_match = str_replace('-', '', $linex);
+     $liney_match = $liney;
      if (!preg_match("/$regexp/",$liney_match,$matches)){
       $matchword=""; // should not happen
      }else {
@@ -636,7 +635,7 @@ public function extract_key($line) {
 
  public function new_key_line($ntot,$key,$ans) {
   $dbg=false;
-  dbgprint($dbg,"new_key_line: key=$key, line=$line\n");
+  dbgprint($dbg,"new_key_line: key=$key\n");
   foreach($ans as $a) {
    $key1 = $a['key'];
    if ($key1 == $key) {
