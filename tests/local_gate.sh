@@ -10,14 +10,17 @@
 # Lanes (identical rules to .github/workflows/ci.yml):
 #   1. php -l over v02/makotemplates/**/*.php, skipping Mako directives
 #      (<%, ${, % line-directives) — those compile in lane 3;
-#   2. ast.parse over v02/*.py generator scripts (fatal);
+#   2. ast.parse over every tracked .py file (fatal; H7958);
 #   3. Mako Template() compile over the same template set (fatal);
-#   4. ruff check (WARN-only, exactly as CI keeps it advisory);
+#   4. ruff check (WARN-only, --statistics by default; LOCAL_GATE_VERBOSE=1
+#      for full output);
 #   5. webbackup py3 smoke - compile + fixture behavior of the frozen
 #      webbackup scripts (tests/webbackup_py3_smoke.py; fatal).
 #   6. removedup smoke - golden dedup rows + atomic-write failure path +
 #      argv CLI of v02/imagework/removedup.py (tests/removedup_smoke.py;
 #      fatal; H7960).
+#   7-15. eval, PHP smokes (get3, ap90, wil, mw, hom), CI invariants,
+#      generated-tree smoke, and advisory semgrep if installed.
 # Usage: sh tests/local_gate.sh
 set -u
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -174,7 +177,7 @@ echo "== lane 13: generated tree smoke (inventory + citation lookup) =="
 
 echo "== lane 8: semgrep (advisory if not installed) =="
 if command -v semgrep >/dev/null 2>&1; then
-  semgrep --config auto --quiet . || { echo "SEMGREP FAIL"; fail=1; }
+  semgrep scan --config p/php --config p/security-audit --exclude v00 --metrics off --quiet . || { echo "SEMGREP FAIL"; fail=1; }
 else
   echo "WARN: semgrep not installed — lane skipped"
 fi

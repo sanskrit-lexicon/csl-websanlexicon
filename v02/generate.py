@@ -126,7 +126,7 @@ def expand_template(x,dictparms):
   print('expand_template. x=',x,'y=',y)
  return y
 
-def generate_dict(dictcode,filein,olddir_template,olddir1_template,newdir_template,template_cache=None):
+def generate_dict(dictcode,filein,olddir_template,olddir1_template,newdir_template,template_cache=None,copy_fn=copyfile):
  dictcode = dictcode.lower() # Make case insensitive.
  # BUGHUNT-FINDINGS-03.11.2026 LOW-4: work on a copy so the module-level
  # alldictparms entries are not mutated — re-running this module in-process
@@ -150,12 +150,12 @@ def generate_dict(dictcode,filein,olddir_template,olddir1_template,newdir_templa
    # just copy
    filename1 = "%s/%s" %(olddir,filename)
    newfile = "%s/%s" %(newdir,filename)
-   copyfile(filename1,newfile)
+   copy_fn(filename1,newfile)
   elif category == 'CD':
    # just copy distinct file from olddir1
    filename1 = "%s/%s" %(olddir1,filename)
    newfile = "%s/%s" %(newdir,filename)
-   copyfile(filename1,newfile)
+   copy_fn(filename1,newfile)
   elif category == 'T':
    # process as a template
    filename1 = "%s/%s" %(olddir,filename)

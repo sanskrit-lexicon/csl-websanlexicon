@@ -36,15 +36,16 @@ foreach (array_keys($keys) as $k) {
 }
 $patterns = array_unique(array_map('strval', $patterns));
 $fail = 0;
+$old = $db->prepare('select * from t where key LIKE ? order by lnum,rowid');
 foreach ($patterns as $p) {
   // old behavior: case-insensitive LIKE, then the caller's filters
-  $old = $db->prepare('select * from t where key LIKE ? order by lnum,rowid');
   $old->execute(array($p . '%'));
   $want = array();
   foreach ($old as $m) {
     $rec = array($m['key'],$m['lnum'],$m['data']);
     if ($usable($rec) && substr($rec[0],0,strlen($p)) == $p) { $want = array($rec); break; }
   }
+  $old->closeCursor();
   $got = $dal->get3($p, function($rec) use ($usable,$p) {
     return $usable($rec) && substr($rec[0],0,strlen($p)) == $p;
   });

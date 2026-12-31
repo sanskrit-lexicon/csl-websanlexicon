@@ -41,8 +41,9 @@ cd v02
 sh generate_web.sh gra tempparent/gra
 ```
 
-Windows trap: the wrapper calls `python3`. Run the equivalent directly if
-needed: `python generate.py gra inventory.txt makotemplates distinctfiles/gra tempparent/gra`.
+`generate_web.sh` falls back from `python3` to `python` on Windows boxes where
+`python3` is a non-functional Store stub. If needed, you can still run directly:
+`python generate.py gra inventory.txt makotemplates distinctfiles/gra tempparent/gra`.
 
 The generator ships **no data**. Copy `<dict>.sqlite` and
 `webtc2/query_dump.txt` from the csl-pywork build into the output `web/`
@@ -54,15 +55,15 @@ tree, then serve under XAMPP / Apache.
 and [`basicdisplay.php`](https://github.com/sanskrit-lexicon/csl-websanlexicon/blob/main/v02/makotemplates/web/webtc/basicdisplay.php)
 (plus `getword_data.php`) are **hand-synced forks** of the same files in
 [csl-apidev](https://github.com/sanskrit-lexicon/csl-apidev). Any edit here
-must be propagated the same cycle (`v02/apidev_copy.sh` — hardcoded
-`/c/xampp/htdocs/cologne/` paths; otherwise copy by hand). Before assuming
+must be propagated the same cycle (`v02/apidev_copy.sh` — auto-detects
+`/c/xampp/htdocs/cologne/csl-apidev` or sibling `../csl-apidev`, override via
+`APIDEV_DIR`, copies all six twins). Before assuming
 either side is current, run
 [`/cologne-fork-sync-check`](https://github.com/gasyoun/claude-config/blob/main/commands/cologne-fork-sync-check.md)
 (`python Uprava/tools/cologne_fork_sync_check.py`).
 
 csl-apidev's `twin-drift.yml` guards six true twins — those three plus
 `webtc/link_targets.php`, `og_meta.php` and `web/utilities/transcoder.php`.
-`apidev_copy.sh` does **not** copy `transcoder.php` — sync that one by hand.
 
 **Sync rule (H7901):** [`v02/makotemplates/web/og_meta.php`](https://github.com/sanskrit-lexicon/csl-websanlexicon/blob/main/v02/makotemplates/web/og_meta.php)
 is the canonical Open Graph include whose `csl-apidev/og_meta.php` copy must stay

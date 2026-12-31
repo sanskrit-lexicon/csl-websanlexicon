@@ -15,7 +15,8 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
 BASE=d090a1076bcd019e595e1cb9f70571f047d6ce04
-TMP=${TMPDIR:-/tmp}
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/h7948_golden.XXXXXX")
+trap 'rm -rf "$TMP"' EXIT
 
 PHPBIN=php
 if ! php -r 'exit(0);' >/dev/null 2>&1; then
