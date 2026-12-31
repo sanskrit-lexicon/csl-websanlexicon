@@ -1,4 +1,4 @@
-_Created: 28-12-2026 · Last updated: 28-12-2026_
+_Created: 28-12-2026 · Last updated: 31-12-2026_
 
 # Git hooks repair (PR #209)
 
@@ -21,7 +21,7 @@ Scope: the repository hooks in [`.pre-commit-config.yaml`](https://github.com/sa
 
 ## Open
 
-- The gate took about 7–8 minutes inside the push and 4.5 minutes when run on its own. The PHP syntax check and `tests/eval_smoke.py` took the most time.
+- The gate took about 7–8 minutes inside the push and 4.5 minutes when run on its own. The PHP syntax check and `tests/eval_smoke.py` took the most time. **Update 31-12-2026 (`fix/pitfalls-and-gate-speed`):** after batching `php -l` on PHP 8.3+, switching ruff to `--statistics` (full output via `LOCAL_GATE_VERBOSE=1`), and caching Mako templates in-process inside `tests/eval_smoke.py`, a standalone local run dropped from ~70 s (3,019 lines) to 24.9 s (78 lines); `eval_smoke.py` dropped from 24.0 s to 10.6 s.
 - The hooks are not installed yet. After the merge: `pre-commit install`. All worktrees of a clone share installed hooks, and a branch with the old configuration could have its files rewritten on commit.
 - Undo: `pre-commit uninstall -t pre-commit -t pre-push`.
 

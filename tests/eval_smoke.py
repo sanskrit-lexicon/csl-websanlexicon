@@ -22,20 +22,39 @@ def check_generator():
         if os.path.isdir(os.path.join(distinct_root, d))
     )
 
+    # Run gra/ap90 through the real CLI subprocess so CLI args stay covered;
+    # render the rest in-process with cached Mako templates to avoid ~44 cold
+    # Python+Mako startups (~24s -> ~2s on Windows).
+    cli_dicts = {"gra", "ap90"}
+    if V02 not in sys.path:
+        sys.path.insert(0, V02)
+    import generate as gen_mod
+
+    template_cache = {}
     for dictcode in dicts:
         distinct = os.path.join(distinct_root, dictcode)
         with tempfile.TemporaryDirectory() as tmpdir:
             outdir = os.path.join(tmpdir, dictcode)
-            res = subprocess.run(
-                [sys.executable, gen_py, dictcode, inv, mako, distinct, outdir],
-                cwd=V02,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            if res.returncode != 0:
-                print(f"GENERATOR FAIL ({dictcode}): {res.stderr or res.stdout}")
-                return False
+            if dictcode in cli_dicts:
+                res = subprocess.run(
+                    [sys.executable, gen_py, dictcode, inv, mako, distinct, outdir],
+                    cwd=V02,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if res.returncode != 0:
+                    print(f"GENERATOR FAIL ({dictcode}): {res.stderr or res.stdout}")
+                    return False
+            else:
+                try:
+                    gen_mod.generate_dict(
+                        dictcode, inv, mako, distinct, outdir,
+                        template_cache=template_cache,
+                    )
+                except Exception as exc:
+                    print(f"GENERATOR FAIL ({dictcode}): {type(exc).__name__}: {exc}")
+                    return False
 
             for rel in ("web/index.php", "web/webtc/basicadjust.php", "web/webtc/basicdisplay.php"):
                 target = os.path.join(outdir, rel)
@@ -43,7 +62,7 @@ def check_generator():
                     print(f"GENERATOR FAIL ({dictcode}): missing or empty {rel}")
                     return False
 
-            if dictcode in ("gra", "ap90"):
+            if dictcode in cli_dicts:
                 php_res = subprocess.run(
                     ["php", "-l", os.path.join(outdir, "web/index.php")],
                     capture_output=True,
@@ -88,6 +107,26 @@ def _sha256(path):
     return h.hexdigest()
 
 
+def _git_blob_sha(path):
+    res = subprocess.run(
+        ["git", "hash-object", path],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return res.stdout.strip() if res.returncode == 0 else None
+
+
+def _apidev_origin_main_sha(apidev, apidev_rel):
+    res = subprocess.run(
+        ["git", "-C", apidev, "rev-parse", f"origin/main:{apidev_rel}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return res.stdout.strip() if res.returncode == 0 else None
+
+
 def check_fork_sync():
     """Check parity of the 6 fork-synced files against ../csl-apidev if present."""
     apidev = os.path.join(os.path.dirname(REPO), "csl-apidev")
@@ -104,14 +143,26 @@ def check_fork_sync():
         ("v02/makotemplates/web/utilities/transcoder.php", "utilities/transcoder.php"),
     ]
     drifted = []
+    local_only = []
     for local_rel, apidev_rel in twins:
         local_p = os.path.join(REPO, local_rel)
         api_p = os.path.join(apidev, apidev_rel)
         if os.path.isfile(local_p) and os.path.isfile(api_p) and _sha256(local_p) != _sha256(api_p):
-            drifted.append(f"{local_rel} != csl-apidev/{apidev_rel}")
+            # Avoid false alarms when the sibling checkout sits on another branch.
+            local_blob = _git_blob_sha(local_p)
+            main_blob = _apidev_origin_main_sha(apidev, apidev_rel)
+            if local_blob and main_blob and local_blob == main_blob:
+                local_only.append(apidev_rel)
+            else:
+                drifted.append(f"{local_rel} != csl-apidev/{apidev_rel}")
 
     if drifted:
         print("WARN: fork-sync drift detected:", "; ".join(drifted))
+    elif local_only:
+        print(
+            "fork-sync check OK: all twins match csl-apidev origin/main "
+            f"(local checkout differs for: {', '.join(local_only)})"
+        )
     else:
         print("fork-sync check OK: all available twins match csl-apidev")
     return True

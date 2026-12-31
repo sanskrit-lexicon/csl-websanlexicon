@@ -1,6 +1,6 @@
 """ generate.py
  07-18-2018
- 09-21-2019 copied from csl-websanlexicon/v00.  
+ 09-21-2019 copied from csl-websanlexicon/v00.
   includes 'D' option
  09-22-2019 includes 'CD' (copy distinct) option
  Also, inventory records now have 3 fields
@@ -68,7 +68,7 @@ def previous_init_inventory(filein):
  with open(filein,"r",encoding="utf-8") as f:
   for x in f:
    if x.startswith(';'): # comment
-    continue 
+    continue
    x = x.rstrip('\r\n')
    (filename,category) = x.split(':')
    ans.append((category,filename))
@@ -80,7 +80,7 @@ def init_inventory_distinct(filein,dictcode):
  # generate inventory for this dictionary, based on the contents of
  # inventory of distinct files
  Format:  colon separated fields
-  - dicts :  either 
+  - dicts :  either
      (a) the '*' character, meaning this file is for all dictionaries or
      (b) a space separated list of (lower-case) dictionary codes
   - path : a 'string template' with only 1 template variable possible, dictlo
@@ -96,11 +96,11 @@ def init_inventory_distinct(filein,dictcode):
  with open(filein,"r",encoding="utf-8") as f:
   for x in f:
    if x.startswith(';'): # comment
-    continue 
+    continue
    x = x.rstrip('\r\n')
    (dictcodes_str,filename_template_str,category) = x.split(':')
    # does our dictcode parameter match the dictcodes_str parameter?
-   in_dictcode_inventory = False  
+   in_dictcode_inventory = False
    if dictcodes_str == '*':
     in_dictcode_inventory = True
    else:
@@ -126,21 +126,13 @@ def expand_template(x,dictparms):
   print('expand_template. x=',x,'y=',y)
  return y
 
-if __name__=="__main__":
- if len(sys.argv) != 6:
-  print("usage: python generate.py <dictcode> <inventory> <makotemplates> <distinctfiles-dir> <output-dir>")
-  sys.exit(1)
- dictcode = sys.argv[1]
- filein = sys.argv[2]  # inventory.txt
- olddir_template = sys.argv[3]  # makotemplates
- olddir1_template = sys.argv[4] # distinctfiles
- newdir_template = sys.argv[5]  # target directory
+def generate_dict(dictcode,filein,olddir_template,olddir1_template,newdir_template,template_cache=None):
  dictcode = dictcode.lower() # Make case insensitive.
  # BUGHUNT-FINDINGS-03.11.2026 LOW-4: work on a copy so the module-level
  # alldictparms entries are not mutated — re-running this module in-process
  # no longer accumulates microversion onto an already-extended dictversion.
  dictparms = dict(alldictparms[dictcode])
- # add dictmmddyyyy string 
+ # add dictmmddyyyy string
  dictparms['dictmmddyyyy'] = current_mmddyyyy()
  # revise dictversion to include microversion
  dictparms['dictversion'] = dictparms['dictversion'] + microversion
@@ -168,7 +160,12 @@ if __name__=="__main__":
    # process as a template
    filename1 = "%s/%s" %(olddir,filename)
    newfile = "%s/%s" %(newdir,filename)
-   template = Template(filename=filename1,input_encoding='utf-8',)
+   if template_cache is not None and filename1 in template_cache:
+    template = template_cache[filename1]
+   else:
+    template = Template(filename=filename1,input_encoding='utf-8',)
+    if template_cache is not None:
+     template_cache[filename1] = template
    renderedtext = template.render_unicode(**dictparms)
    with open(newfile,"w",encoding="utf-8") as f:
     f.write(renderedtext)
@@ -182,5 +179,10 @@ if __name__=="__main__":
     #print('WARNING: %s does not exist -- cannot delete'%newfile)
   else:
    print("unexpected inventory category:",category,filename)
-   exit(1)
+   sys.exit(1)
 
+if __name__=="__main__":
+ if len(sys.argv) != 6:
+  print("usage: python generate.py <dictcode> <inventory> <makotemplates> <distinctfiles-dir> <output-dir>")
+  sys.exit(1)
+ generate_dict(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5])
