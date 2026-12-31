@@ -56,61 +56,70 @@ def check_inventory():
     return not missing
 
 
-def lookup(dictcode):
-    with tempfile.TemporaryDirectory() as tmp:
-        out = os.path.join(tmp, dictcode)
-        subprocess.run(
-            [sys.executable, "generate.py", dictcode, "inventory.txt",
-             "makotemplates", f"distinctfiles/{dictcode}", out],
-            cwd=V02, check=True,
-        )
-        sqlitedir = os.path.join(out, "web", "sqlite")
-        os.makedirs(sqlitedir, exist_ok=True)
-        ben = dictcode == "ben"  # own abbreviations and bibliography schema
-        cite = "MBh. 1, 100" if ben else "MBH. 1,100"
-        record = (
-            "<H1><h><key1>rAma</key1><key2>rAma</key2></h>"
-            f"<body>x <ls>{cite}</ls></body>"
-            "<tail><L>1</L><pc>1-001</pc></tail></H1>"
-        )
-        db = sqlite3.connect(os.path.join(sqlitedir, f"{dictcode}.sqlite"))
-        db.execute(f"create table {dictcode} (key varchar(100), lnum decimal(10,3), data text)")
-        db.execute(f"insert into {dictcode} values ('rAma', 1, ?)", (record,))
-        db.commit()
-        db.close()
-        table = dictcode + ("authtooltips" if ben else "bib")
-        columns, row = (
-            ("key text, data text", ("MBh.", "Mahabharata")) if ben else
-            ("id text, code text, codecap text, data text", ("1", "MBH.", "MBH.", "Mahabharata"))
-        )
-        db = sqlite3.connect(os.path.join(sqlitedir, f"{table}.sqlite"))
-        db.execute(f"create table {table} ({columns})")
-        db.execute(f"insert into {table} values ({','.join('?' * len(row))})", row)
-        db.commit()
-        db.close()
-        php = (
-            "$_GET=$_REQUEST=['key'=>'rAma','filter'=>'slp1','transLit'=>'slp1'];"
-            "require 'getword.php';"
-        )
-        res = subprocess.run(
-            ["php", "-d", "log_errors=1", "-d", "error_log=", "-r", php],
-            cwd=os.path.join(out, "web", "webtc"),
-            capture_output=True, check=False,
-        )
-        html = res.stdout.decode("utf-8", "replace")
-        err = res.stderr.decode("utf-8", "replace")
-        if res.returncode != 0 or "sanskrit-lexicon-scans.github.io" not in html:
-            return f"LOOKUP FAIL {dictcode}: exit={res.returncode}\n{(err or html)[-900:]}"
-        return None
+def lookup(dictcode, out):
+    sqlitedir = os.path.join(out, "web", "sqlite")
+    os.makedirs(sqlitedir, exist_ok=True)
+    ben = dictcode == "ben"  # own abbreviations and bibliography schema
+    cite = "MBh. 1, 100" if ben else "MBH. 1,100"
+    record = (
+        "<H1><h><key1>rAma</key1><key2>rAma</key2></h>"
+        f"<body>x <ls>{cite}</ls></body>"
+        "<tail><L>1</L><pc>1-001</pc></tail></H1>"
+    )
+    db = sqlite3.connect(os.path.join(sqlitedir, f"{dictcode}.sqlite"))
+    db.execute(f"create table {dictcode} (key varchar(100), lnum decimal(10,3), data text)")
+    db.execute(f"insert into {dictcode} values ('rAma', 1, ?)", (record,))
+    db.commit()
+    db.close()
+    table = dictcode + ("authtooltips" if ben else "bib")
+    columns, row = (
+        ("key text, data text", ("MBh.", "Mahabharata")) if ben else
+        ("id text, code text, codecap text, data text", ("1", "MBH.", "MBH.", "Mahabharata"))
+    )
+    db = sqlite3.connect(os.path.join(sqlitedir, f"{table}.sqlite"))
+    db.execute(f"create table {table} ({columns})")
+    db.execute(f"insert into {table} values ({','.join('?' * len(row))})", row)
+    db.commit()
+    db.close()
+    php = (
+        "$_GET=$_REQUEST=['key'=>'rAma','filter'=>'slp1','transLit'=>'slp1'];"
+        "require 'getword.php';"
+    )
+    res = subprocess.run(
+        ["php", "-d", "log_errors=1", "-d", "error_log=", "-r", php],
+        cwd=os.path.join(out, "web", "webtc"),
+        capture_output=True, check=False,
+    )
+    html = res.stdout.decode("utf-8", "replace")
+    err = res.stderr.decode("utf-8", "replace")
+    if res.returncode != 0 or "sanskrit-lexicon-scans.github.io" not in html:
+        return f"LOOKUP FAIL {dictcode}: exit={res.returncode}\n{(err or html)[-900:]}"
+    return None
 
 
 def main():
     ok = check_inventory()
-    with ThreadPoolExecutor(4) as pool:
-        for error in pool.map(lookup, LOOKUP_DICTS):
-            if error:
-                print(error)
-                ok = False
+    if V02 not in sys.path:
+        sys.path.insert(0, V02)
+    import generate as gen_mod
+
+    inv = os.path.join(V02, "inventory.txt")
+    mako = os.path.join(V02, "makotemplates")
+    template_cache = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        outs = {}
+        for dictcode in LOOKUP_DICTS:
+            out = os.path.join(tmp, dictcode)
+            gen_mod.generate_dict(
+                dictcode, inv, mako, os.path.join(V02, "distinctfiles", dictcode), out,
+                template_cache=template_cache,
+            )
+            outs[dictcode] = out
+        with ThreadPoolExecutor(4) as pool:
+            for error in pool.map(lambda d: lookup(d, outs[d]), LOOKUP_DICTS):
+                if error:
+                    print(error)
+                    ok = False
     print("generated tree smoke OK" if ok else "generated tree smoke FAIL")
     return 0 if ok else 1
 

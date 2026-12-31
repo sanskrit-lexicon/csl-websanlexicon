@@ -15,6 +15,16 @@ if [ -z "$1" ] || [ -z "$2" ]
 fi
 
 
-# echo "generate web code for dictionary $dict to $outdir"
- python3 generate.py "$dict" inventory.txt  makotemplates distinctfiles/$dict $outdir
+# Resolve python3 -> python (Windows Store stub trap).
+PYBIN=python3
+if ! python3 -c 'import sys' >/dev/null 2>&1; then
+  if command -v python >/dev/null 2>&1 && python -c 'import sys' >/dev/null 2>&1; then
+    PYBIN=python
+  else
+    echo "ERROR: no usable python3/python interpreter found" >&2
+    exit 1
+  fi
+fi
 
+# echo "generate web code for dictionary $dict to $outdir"
+"$PYBIN" generate.py "$dict" inventory.txt makotemplates "distinctfiles/$dict" "$outdir"

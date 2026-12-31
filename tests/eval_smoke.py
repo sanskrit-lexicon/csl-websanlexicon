@@ -22,10 +22,13 @@ def check_generator():
         if os.path.isdir(os.path.join(distinct_root, d))
     )
 
-    # Run gra/ap90 through the real CLI subprocess so CLI args stay covered;
-    # render the rest in-process with cached Mako templates to avoid ~44 cold
-    # Python+Mako startups (~24s -> ~2s on Windows).
+    # Run gra/ap90 through the real CLI subprocess so CLI args, full static
+    # copies, and php -l stay covered end-to-end. Render the other 44 dicts
+    # in-process with cached Mako templates and verify every C/CD source exists
+    # and is non-empty instead of copying ~4,500 identical static files into
+    # temp dirs on every run.
     cli_dicts = {"gra", "ap90"}
+    required_rels = ("web/index.php", "web/webtc/basicadjust.php", "web/webtc/basicdisplay.php")
     if V02 not in sys.path:
         sys.path.insert(0, V02)
     import generate as gen_mod
@@ -35,6 +38,7 @@ def check_generator():
         distinct = os.path.join(distinct_root, dictcode)
         with tempfile.TemporaryDirectory() as tmpdir:
             outdir = os.path.join(tmpdir, dictcode)
+            verified_copies = {}
             if dictcode in cli_dicts:
                 res = subprocess.run(
                     [sys.executable, gen_py, dictcode, inv, mako, distinct, outdir],
@@ -47,16 +51,24 @@ def check_generator():
                     print(f"GENERATOR FAIL ({dictcode}): {res.stderr or res.stdout}")
                     return False
             else:
+                def _verify_copy(src, dst, _seen=verified_copies, _out=outdir):
+                    if not os.path.isfile(src) or os.path.getsize(src) == 0:
+                        raise FileNotFoundError(f"missing or empty source file: {src}")
+                    _seen[os.path.relpath(dst, _out).replace("\\", "/")] = src
+
                 try:
                     gen_mod.generate_dict(
                         dictcode, inv, mako, distinct, outdir,
                         template_cache=template_cache,
+                        copy_fn=_verify_copy,
                     )
                 except Exception as exc:
                     print(f"GENERATOR FAIL ({dictcode}): {type(exc).__name__}: {exc}")
                     return False
 
-            for rel in ("web/index.php", "web/webtc/basicadjust.php", "web/webtc/basicdisplay.php"):
+            for rel in required_rels:
+                if rel in verified_copies:
+                    continue
                 target = os.path.join(outdir, rel)
                 if not os.path.isfile(target) or os.path.getsize(target) == 0:
                     print(f"GENERATOR FAIL ({dictcode}): missing or empty {rel}")
@@ -107,24 +119,43 @@ def _sha256(path):
     return h.hexdigest()
 
 
-def _git_blob_sha(path):
+def _git_blob_shas(paths):
+    """Return {path: blob_sha} in a single git invocation (handles EOL rules)."""
+    if not paths:
+        return {}
     res = subprocess.run(
-        ["git", "hash-object", path],
+        ["git", "hash-object", "--stdin-paths"],
+        cwd=REPO,
+        input="\n".join(paths) + "\n",
         capture_output=True,
         text=True,
         check=False,
     )
-    return res.stdout.strip() if res.returncode == 0 else None
+    if res.returncode != 0:
+        return {}
+    shas = res.stdout.splitlines()
+    return dict(zip(paths, shas)) if len(shas) == len(paths) else {}
 
 
-def _apidev_origin_main_sha(apidev, apidev_rel):
+def _apidev_origin_main_shas(apidev, apidev_rels):
+    """Return {apidev_rel: blob_sha} from origin/main in a single git ls-tree call."""
+    if not apidev_rels:
+        return {}
     res = subprocess.run(
-        ["git", "-C", apidev, "rev-parse", f"origin/main:{apidev_rel}"],
+        ["git", "-C", apidev, "ls-tree", "origin/main", "--", *apidev_rels],
         capture_output=True,
         text=True,
         check=False,
     )
-    return res.stdout.strip() if res.returncode == 0 else None
+    if res.returncode != 0:
+        return {}
+    out = {}
+    for line in res.stdout.splitlines():
+        meta, _, path = line.partition("\t")
+        parts = meta.split()
+        if len(parts) == 3 and path:
+            out[path] = parts[2]
+    return out
 
 
 def check_fork_sync():
@@ -142,15 +173,23 @@ def check_fork_sync():
         ("v02/makotemplates/web/og_meta.php", "og_meta.php"),
         ("v02/makotemplates/web/utilities/transcoder.php", "utilities/transcoder.php"),
     ]
-    drifted = []
-    local_only = []
+    mismatched = []
     for local_rel, apidev_rel in twins:
         local_p = os.path.join(REPO, local_rel)
         api_p = os.path.join(apidev, apidev_rel)
         if os.path.isfile(local_p) and os.path.isfile(api_p) and _sha256(local_p) != _sha256(api_p):
-            # Avoid false alarms when the sibling checkout sits on another branch.
-            local_blob = _git_blob_sha(local_p)
-            main_blob = _apidev_origin_main_sha(apidev, apidev_rel)
+            mismatched.append((local_rel, apidev_rel))
+
+    drifted = []
+    local_only = []
+    if mismatched:
+        # Avoid false alarms when the sibling checkout sits on another branch;
+        # batch both git queries into one subprocess each.
+        local_shas = _git_blob_shas([local_rel for local_rel, _ in mismatched])
+        main_shas = _apidev_origin_main_shas(apidev, [apidev_rel for _, apidev_rel in mismatched])
+        for local_rel, apidev_rel in mismatched:
+            local_blob = local_shas.get(local_rel)
+            main_blob = main_shas.get(apidev_rel)
             if local_blob and main_blob and local_blob == main_blob:
                 local_only.append(apidev_rel)
             else:
